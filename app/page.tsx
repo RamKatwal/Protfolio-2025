@@ -2,6 +2,8 @@ import { Intro } from "@/components/home/Intro";
 import { CaseStudies } from "@/components/home/CaseStudies";
 import { ExperienceList } from "@/components/home/ExperienceList";
 import { ProjectList, type ProjectItem } from "@/components/home/ProjectList";
+import { ProjectsCarousel } from "@/components/home/ProjectsCarousel";
+import { LatestWork } from "@/components/home/LatestWork";
 import { Section } from "@/components/site/Section";
 import projects from "@/data/projects.json";
 import personalProjects from "@/data/personalProjects.json";
@@ -12,6 +14,10 @@ import { done } from "@/lib/todo";
 
 const social = (label: string) =>
   site.socials.find((s) => s.label === label)!.href;
+
+const githubUser = site.socials
+  .find((s) => s.label === "GitHub")!
+  .handle.replace(/^@/, "");
 
 export default function Home() {
   const now = getNow();
@@ -32,6 +38,8 @@ export default function Home() {
         <CaseStudies />
       </Section>
 
+      <ProjectsCarousel title="Projects" id="projects" items={projects as ProjectItem[]} />
+
       <Section
         title="Experience"
         id="experience"
@@ -44,8 +52,12 @@ export default function Home() {
         <ExperienceList />
       </Section>
 
-      <Section title="Projects" id="projects">
-        <ProjectList items={projects as ProjectItem[]} />
+      <Section
+        title="Latest work"
+        id="latest-work"
+        cta={{ href: social("GitHub"), label: "View on GitHub", external: true }}
+      >
+        <LatestWork username={githubUser} />
       </Section>
 
       <Section title="Side projects" id="side-projects">
