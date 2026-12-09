@@ -193,3 +193,8 @@ details summary::-webkit-details-marker {
     filter: blur(0);
   }
 }
+
+/* GitHub calendar: scale to the column, never scroll. */
+.gh-calendar .react-activity-calendar { width: 100% !important; }
+.gh-calendar .react-activity-calendar__scroll-container { overflow: visible !important; }
+.gh-calendar .react-activity-calendar__calendar { width: 100% !important; height: auto !important; }

@@ -2,7 +2,6 @@ import site from "@/data/site.json";
 import { version } from "@/package.json";
 import { ModeToggle } from "@/components/mode-toggle";
 import { ExternalLink } from "./ExternalLink";
-import { NepalFlag } from "./NepalFlag";
 
 const REPO = "https://github.com/RamKatwal/Protfolio-2025";
 
@@ -60,9 +59,6 @@ export function SiteFooter() {
             <ModeToggle />
           </dd>
         </dl>
-        <div className="lg:col-start-2">
-          <NepalFlag className="w-6" />
-        </div>
       </div>
     </footer>
   );

@@ -2,9 +2,13 @@
 
 import * as React from "react"
 import { useTheme } from "next-themes"
+import { Monitor, Moon, Sun } from "lucide-react"
 
-const ORDER = ["system", "light", "dark"] as const
-const LABEL: Record<string, string> = { system: "System", light: "Light", dark: "Dark" }
+const OPTIONS = [
+  { id: "light", label: "Light", Icon: Sun },
+  { id: "dark", label: "Dark", Icon: Moon },
+  { id: "system", label: "System", Icon: Monitor },
+] as const
 
 export function ModeToggle() {
   const { theme, setTheme, resolvedTheme } = useTheme()
@@ -31,17 +35,36 @@ export function ModeToggle() {
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [setTheme, resolvedTheme])
 
-  const current = mounted && theme ? theme : "system"
-  const next = ORDER[(ORDER.indexOf(current as (typeof ORDER)[number]) + 1) % ORDER.length]
+  const current = mounted ? theme ?? "system" : null
+  const index = OPTIONS.findIndex((o) => o.id === current)
 
   return (
-    <button
-      type="button"
-      onClick={() => setTheme(next)}
-      className="inline-block min-h-6 hover:text-muted-foreground"
-      aria-label={`Theme: ${LABEL[current]}. Switch to ${LABEL[next]}. Shortcut: D`}
-    >
-      {LABEL[current]}
-    </button>
+    <div role="radiogroup" aria-label="Theme" className="relative inline-flex">
+      {index >= 0 && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 h-7 w-7 rounded-lg bg-neutral-100 transition-transform duration-200 ease-out motion-reduce:transition-none dark:bg-neutral-800"
+          style={{ transform: `translateX(${index * 28}px)` }}
+        />
+      )}
+      {OPTIONS.map(({ id, label, Icon }) => {
+        const checked = id === current
+        return (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={checked}
+            aria-label={`Switch to ${label} theme`}
+            title={id === "system" ? label : `${label} (D)`}
+            data-checked={checked}
+            onClick={() => setTheme(id)}
+            className="relative z-10 inline-flex h-7 w-7 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-100 hover:text-foreground focus-visible:outline-2 data-[checked=true]:text-foreground"
+          >
+            <Icon className="size-4" aria-hidden="true" />
+          </button>
+        )
+      })}
+    </div>
   )
 }

@@ -1,28 +1,16 @@
 import { GitBranch } from "lucide-react";
 import { ExternalLink } from "@/components/site/ExternalLink";
 import { ContributionGraph } from "./ContributionGraph";
-import { getContributions, getRecentRepos } from "@/lib/github";
+import { getRecentRepos } from "@/lib/github";
 import { formatDate } from "@/lib/format";
 
 export async function LatestWork({ username }: { username: string }) {
-  const [contributions, repos] = await Promise.all([getContributions(username), getRecentRepos(username)]);
-
-  if (!contributions && !repos?.length) {
-    return <p className="text-muted-foreground">Couldn&apos;t load recent activity right now.</p>;
-  }
+  const repos = await getRecentRepos(username);
 
   return (
     <div>
-      {contributions && (
-        <>
-          <ContributionGraph
-            data={contributions}
-            href={`https://github.com/${username}`}
-            caption={`${contributions.total.toLocaleString("en-US")} contributions in the last year`}
-          />
-          {repos?.length ? <hr className="my-10 h-px w-full border-none bg-separator" /> : null}
-        </>
-      )}
+      <ContributionGraph username={username} />
+      {repos?.length ? <hr className="my-10 h-px w-full border-none bg-separator" /> : null}
       {repos?.length ? (
         <ul>
           {repos.map((r) => (
