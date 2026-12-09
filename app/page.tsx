@@ -8,11 +8,14 @@ import personalProjects from "@/data/personalProjects.json";
 import site from "@/data/site.json";
 import { getNow } from "@/lib/now";
 import { formatDate } from "@/lib/format";
+import { done } from "@/lib/todo";
 
-const social = (label: string) => site.socials.find((s) => s.label === label)!.href;
+const social = (label: string) =>
+  site.socials.find((s) => s.label === label)!.href;
 
 export default function Home() {
   const now = getNow();
+  const nowItems = done(now.items);
   return (
     <>
       <Intro />
@@ -20,7 +23,11 @@ export default function Home() {
       <Section
         title="Case studies"
         id="case-studies"
-        cta={{ href: social("Dribbble"), label: "View on Dribbble", external: true }}
+        cta={{
+          href: social("Dribbble"),
+          label: "View on Dribbble",
+          external: true,
+        }}
       >
         <CaseStudies />
       </Section>
@@ -28,7 +35,11 @@ export default function Home() {
       <Section
         title="Experience"
         id="experience"
-        cta={{ href: social("LinkedIn"), label: "Connect on LinkedIn", external: true }}
+        cta={{
+          href: social("LinkedIn"),
+          label: "Connect on LinkedIn",
+          external: true,
+        }}
       >
         <ExperienceList />
       </Section>
@@ -41,21 +52,26 @@ export default function Home() {
         <ProjectList items={personalProjects as ProjectItem[]} />
       </Section>
 
-      <Section
-        title="Now"
-        id="now"
-        aside={
-          <p className="text-muted-foreground">
-            Updated <time dateTime={now.updated.toISOString().slice(0, 10)}>{formatDate(now.updated)}</time>
-          </p>
-        }
-      >
-        <ul className="prose">
-          {now.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </Section>
+      {nowItems.length > 0 && (
+        <Section
+          title="Now"
+          id="now"
+          aside={
+            <p className="text-muted-foreground">
+              Updated{" "}
+              <time dateTime={now.updated.toISOString().slice(0, 10)}>
+                {formatDate(now.updated)}
+              </time>
+            </p>
+          }
+        >
+          <ul className="prose">
+            {nowItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Section>
+      )}
     </>
   );
 }

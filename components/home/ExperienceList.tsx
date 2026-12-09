@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ChevronDown, CornerDownRight } from "lucide-react";
 import experience from "@/data/experience.json";
 import { formatList, formatMonth } from "@/lib/format";
+import { done } from "@/lib/todo";
 
 type Job = {
   company: string;
@@ -22,7 +23,7 @@ export function ExperienceList() {
           <summary className="grid cursor-pointer list-none grid-cols-[1fr_max-content_0.625rem] items-start gap-x-4 [&::-webkit-details-marker]:hidden">
             <span>
               <span className="flex items-center gap-2">
-                <Image src={job.logo} alt="" width={16} height={20} className="h-5 w-4 object-contain grayscale" />
+                <Image src={job.logo} alt="" width={16} height={20} sizes="16px" className="h-5 w-4 object-contain grayscale" />
                 {job.company}
               </span>
               <span className="flex items-center gap-2 text-muted-foreground">
@@ -48,12 +49,14 @@ export function ExperienceList() {
             <ChevronDown aria-hidden className="mt-[0.3rem] size-2.5 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" />
           </summary>
           <div className="prose mt-2.5 ps-6 [--gap:2.5]">
-            <ul>
-              {job.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-            {job.tools?.length ? <p>Tools: {formatList(job.tools)}</p> : null}
+            {done(job.points).length > 0 && (
+              <ul>
+                {done(job.points).map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            )}
+            {done(job.tools).length > 0 && <p>Tools: {formatList(done(job.tools))}.</p>}
           </div>
         </details>
       ))}

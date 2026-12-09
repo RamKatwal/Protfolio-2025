@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PenTool } from "lucide-react";
 import site from "@/data/site.json";
+import { isTodo } from "@/lib/todo";
 
 export function Intro() {
   const { headline, lead, body } = site.intro;
@@ -14,7 +15,7 @@ export function Intro() {
           </span>{" "}
           {lead}
         </h2>
-        <p className="mt-5 text-pretty text-muted-foreground">{body}</p>
+        {!isTodo(body) && <p className="mt-5 text-pretty text-muted-foreground">{body}</p>}
         <Link href="/about-me" className="mt-10 inline-flex gap-1 text-muted-foreground hover:text-foreground">
           More about me →
         </Link>

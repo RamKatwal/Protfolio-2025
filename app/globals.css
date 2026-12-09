@@ -67,7 +67,7 @@
 
   /* External link arrow. The no-break space keeps the arrow on the same line as the last word. */
   a[target="_blank"]:not(:has(svg))::after {
-    content: "\00a0";
+    content: "\00a0" / "";
     display: inline-block;
     width: 1em;
     height: 1em;

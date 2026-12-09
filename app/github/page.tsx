@@ -5,7 +5,8 @@ import site from "@/data/site.json";
 
 export const metadata: Metadata = {
   title: "GitHub",
-  description: "GitHub contribution activity",
+  description: "Ram Katwal's GitHub contribution activity over the last year.",
+  alternates: { canonical: "/github" },
 };
 
 const github = site.socials.find((s) => s.label === "GitHub")!;

@@ -2,6 +2,7 @@ import Image from "next/image";
 import caseStudies from "@/data/caseStudies.json";
 import { ExternalLink } from "@/components/site/ExternalLink";
 import { formatList } from "@/lib/format";
+import { done } from "@/lib/todo";
 
 type CaseStudy = {
   title: string;
@@ -23,7 +24,7 @@ export function CaseStudies() {
             {cs.image ? (
               <Image src={cs.image} alt="" fill sizes="(min-width: 1024px) 65ch, 90vw" className="object-cover" />
             ) : (
-              <Image src={cs.logo} alt="" width={40} height={40} className="h-10 w-auto" />
+              <Image src={cs.logo} alt="" width={40} height={40} sizes="40px" className="h-10 w-auto" />
             )}
           </figure>
           <h3 className="mt-5">
@@ -40,9 +41,9 @@ export function CaseStudies() {
               ))}
             </p>
           )}
-          {cs.tools?.length ? (
-            <p className="text-muted-foreground">Made with {formatList(cs.tools)}.</p>
-          ) : null}
+          {done(cs.tools).length > 0 && (
+            <p className="text-muted-foreground">Made with {formatList(done(cs.tools))}.</p>
+          )}
         </li>
       ))}
     </ul>

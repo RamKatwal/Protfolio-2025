@@ -6,6 +6,8 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
+import site from "@/data/site.json";
+import { SITE_URL } from "@/lib/site-url";
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
@@ -14,8 +16,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ram Katwal",
-  description: "Designer",
+  metadataBase: new URL(SITE_URL),
+  title: { default: site.name, template: "%s // Ram Katwal" },
+  // TODO(ram): confirm this description.
+  description:
+    "Ram Katwal is a product designer and design engineer in Nepal, designing thoughtful interfaces and polished digital products.",
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: site.name, locale: "en_US" },
+  twitter: { card: "summary_large_image", creator: "@visualsofalex11" },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role.replace(/ at .*$/, ""),
+  url: SITE_URL,
+  sameAs: site.socials.map((s) => s.href),
+  address: { "@type": "PostalAddress", addressCountry: "NP" },
 };
 
 export const viewport: Viewport = {
@@ -39,6 +57,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+          />
           <SkipLink />
           <SiteHeader />
           <main id="main" className="flex-1">

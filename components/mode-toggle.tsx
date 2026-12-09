@@ -38,7 +38,7 @@ export function ModeToggle() {
     <button
       type="button"
       onClick={() => setTheme(next)}
-      className="hover:text-muted-foreground"
+      className="inline-block min-h-6 hover:text-muted-foreground"
       aria-label={`Theme: ${LABEL[current]}. Switch to ${LABEL[next]}. Shortcut: D`}
     >
       {LABEL[current]}

@@ -27,7 +27,7 @@ export function SiteFooter() {
             <div key={s.label} className="contents">
               <dt className="text-muted-foreground">{s.label}</dt>
               <dd>
-                <ExternalLink href={s.href}>{s.handle}</ExternalLink>
+                <ExternalLink href={s.href} className="inline-block py-0.5">{s.handle}</ExternalLink>
               </dd>
             </div>
           ))}

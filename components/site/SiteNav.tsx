@@ -12,7 +12,7 @@ const links = [
 export function SiteNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main">
+    <nav aria-label="Primary">
       <ul className="flex gap-2 whitespace-nowrap">
         {links.map((link, i) => {
           const active = pathname === link.href;
@@ -22,7 +22,7 @@ export function SiteNav() {
               <Link
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={active ? "text-foreground" : "text-muted-foreground hover:text-foreground"}
+                className={`inline-block py-1 ${active ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 {link.label}
               </Link>
