@@ -15,7 +15,8 @@ type Job = {
 };
 
 export function ExperienceList() {
-  const jobs = [...(experience as Job[])].sort((a, b) => b.startDate.localeCompare(a.startDate));
+  // Order comes from data/experience.json.
+  const jobs = experience as Job[];
   return (
     <div>
       {jobs.map((job, i) => (

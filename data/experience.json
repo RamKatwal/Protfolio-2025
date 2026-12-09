@@ -1,5 +1,22 @@
 [
   {
+    "company": "AITC",
+    "role": "UI/UX Designer",
+    "startDate": "2022-08",
+    "endDate": null,
+    "logo": "/images/aitclogo.png",
+    "points": [
+      "TODO(ram): Products you designed (AITC Homes app, AMS billing, Guard app).",
+      "TODO(ram): Design system work.",
+      "TODO(ram): Research and usability testing.",
+      "TODO(ram): How you worked with developers.",
+      "TODO(ram): Confirm AITC is still current alongside GCS; set endDate if not."
+    ],
+    "tools": [
+      "TODO(ram): tools, e.g. Figma"
+    ]
+  },
+  {
     "company": "GCS",
     "role": "Design Engineer",
     "startDate": "2025-09",
@@ -34,23 +51,6 @@
     "logo": "/images/techmanthanlogo.png",
     "points": [
       "Mentored interns in Tech Manthan’s flagship “ARC 2025” 90‑day UI/UX Design track"
-    ],
-    "tools": [
-      "TODO(ram): tools, e.g. Figma"
-    ]
-  },
-  {
-    "company": "AITC",
-    "role": "UI/UX Designer",
-    "startDate": "2022-08",
-    "endDate": null,
-    "logo": "/images/aitclogo.png",
-    "points": [
-      "TODO(ram): Products you designed (AITC Homes app, AMS billing, Guard app).",
-      "TODO(ram): Design system work.",
-      "TODO(ram): Research and usability testing.",
-      "TODO(ram): How you worked with developers.",
-      "TODO(ram): Confirm AITC is still current alongside GCS; set endDate if not."
     ],
     "tools": [
       "TODO(ram): tools, e.g. Figma"
