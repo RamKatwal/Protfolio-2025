@@ -165,26 +165,31 @@
   }
 }
 
-/* Projects marquee — temporary until it is replaced in task 5 */
-.marquee-content {
-  animation: projects-marquee 100s linear infinite;
+/* Experience accordion */
+details summary::-webkit-details-marker {
+  display: none;
 }
 
-.marquee-content:hover {
-  animation-play-state: paused;
-}
-
-@keyframes projects-marquee {
-  from {
-    transform: translateX(0);
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    interpolate-size: allow-keywords;
   }
-  to {
-    transform: translateX(-50%);
-  }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee-content {
-    animation: none;
+  details::details-content {
+    opacity: 0;
+    block-size: 0;
+    filter: blur(4px);
+    overflow-y: clip;
+    transition:
+      content-visibility 200ms allow-discrete,
+      opacity 200ms ease-out,
+      block-size 200ms ease-out,
+      filter 200ms ease-out;
+  }
+
+  details[open]::details-content {
+    opacity: 1;
+    block-size: auto;
+    filter: blur(0);
   }
 }

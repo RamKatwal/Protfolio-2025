@@ -1,13 +1,5 @@
-import Experience from "@/app/components/common/Experience";
-import ScrollReveal from "@/app/components/common/ScrollReveal";
-import { Container } from "@/components/site/Container";
+import { redirect } from "next/navigation";
 
 export default function ExperiencePage() {
-    return (
-        <Container>
-            <ScrollReveal delay={0}>
-                <Experience />
-            </ScrollReveal>
-        </Container>
-    );
+  redirect("/#experience");
 }
