@@ -17,12 +17,12 @@ type CaseStudy = {
 export function CaseStudies() {
   const items = caseStudies as CaseStudy[];
   return (
-    <ul className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto">
+    <ul className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2">
       {items.map((cs) => (
-        <li key={cs.title} className="w-[min(calc(100vw-5rem),65ch)] shrink-0 snap-start">
+        <li key={cs.title}>
           <figure className="relative grid aspect-video place-content-center overflow-hidden bg-grid">
             {cs.image ? (
-              <Image src={cs.image} alt="" fill sizes="(min-width: 1024px) 65ch, 90vw" className="object-cover" />
+              <Image src={cs.image} alt="" fill sizes="(min-width: 640px) 32ch, 90vw" className="object-cover" />
             ) : (
               <Image src={cs.logo} alt="" width={40} height={40} sizes="40px" className="h-10 w-auto" />
             )}
