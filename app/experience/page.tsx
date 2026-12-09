@@ -1,12 +1,13 @@
 import Experience from "@/app/components/common/Experience";
 import ScrollReveal from "@/app/components/common/ScrollReveal";
+import { Container } from "@/components/site/Container";
 
 export default function ExperiencePage() {
     return (
-        <div className="flex items-start w-full max-w-2xl min-h-[calc(100vh-56px)] border-r border-separator">
+        <Container>
             <ScrollReveal delay={0}>
                 <Experience />
             </ScrollReveal>
-        </div>
+        </Container>
     );
 }

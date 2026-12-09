@@ -280,7 +280,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
   if (!isOpen && !isMobileOverlay && !isEmbedded) {
     return (
       <ScrollReveal delay={300}>
-        <div className="w-full h-[calc(100vh-56px)] bg-background flex flex-col items-center justify-center relative group cursor-pointer" onClick={() => setIsOpen(true)}>
+        <div className="w-full h-[70vh] bg-background flex flex-col items-center justify-center relative group cursor-pointer" onClick={() => setIsOpen(true)}>
           {/* Background Image */}
           <div className="w-full h-full relative overflow-hidden">
             <div className="absolute inset-0 flex items-center justify-center">
@@ -326,7 +326,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
   };
 
   return (
-    <div className={`w-full ${isMobileOverlay ? 'h-screen' : 'h-[calc(100vh-56px)]'} bg-background/95 flex flex-col ${isMobileOverlay ? '' : 'border-l border-separator'} overflow-hidden`}>
+    <div className={`w-full ${isMobileOverlay ? 'h-screen' : 'h-[70vh]'} bg-background/95 flex flex-col ${isMobileOverlay ? '' : 'border-l border-separator'} overflow-hidden`}>
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-separator flex-shrink-0">
         <div className="flex items-center gap-2">

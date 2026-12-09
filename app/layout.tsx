@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
-import LayoutClient from "./components/common/LayoutClient";
+import { SkipLink } from "@/components/site/SkipLink";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -31,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={geistMono.variable} suppressHydrationWarning>
-      <body className="font-mono text-xs/5 antialiased">
+      <body className="py-20 font-mono text-xs/5 antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -39,10 +41,13 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <TooltipProvider>
-            <LayoutClient>
+            <SkipLink />
+            <SiteHeader />
+            <main id="main" className="flex-1">
               {children}
               <Analytics />
-            </LayoutClient>
+            </main>
+            <SiteFooter />
           </TooltipProvider>
         </ThemeProvider>
       </body>

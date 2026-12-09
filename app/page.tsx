@@ -6,13 +6,14 @@ import PersonalProjects from "@/app/components/common/PersonalProjects";
 import ScrollReveal from "@/app/components/common/ScrollReveal";
 import { LinkPreview } from "@/components/ui/link-preview";
 import Image from "next/image";
+import { Container } from "@/components/site/Container";
 
 export default function Home() {
   return (
     <>
-      <div className="w-full min-h-[calc(100vh-56px)] flex bg-background text-foreground">
+      <Container>
         {/* Main Content - max width, vertical border full to viewport */}
-        <div className="w-full max-w-3xl min-h-[calc(100vh-56px)] bg-background flex flex-col items-start overflow-y-auto overscroll-contain scroll-smooth  border-r border-separator">
+        <div className="flex flex-col">
           <div className="w-full flex flex-col">
             <ScrollReveal delay={0}>
               <div className="w-full pt-2 pb-4 px-2">
@@ -54,7 +55,7 @@ export default function Home() {
             </ScrollReveal>
           </div>
         </div>
-      </div>
+      </Container>
     </>
   );
 }

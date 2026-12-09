@@ -1,3 +1,4 @@
+import { Container } from "@/components/site/Container";
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { getPostBySlug, getAllPosts, renderMDX } from '@/lib/mdx';
@@ -41,11 +42,11 @@ export default async function PostPage({ params }: PageProps) {
   const MDXContent = await renderMDX(post.content);
 
   return (
-    <div className="flex-1 overflow-y-auto p-8 max-w-4xl mx-auto">
-      <article className="prose prose-lg max-w-none">
+    <Container>
+      <article className="prose">
         <header className="mb-8">
-          <h1 className="text-4xl font-bold mb-4">{post.frontmatter.title}</h1>
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+          <h1 className="font-medium text-foreground">{post.frontmatter.title}</h1>
+          <div className="flex items-center gap-4 text-muted-foreground">
             <time>{post.frontmatter.date}</time>
             <span>•</span>
             <span>{post.frontmatter.views}</span>
@@ -56,15 +57,16 @@ export default async function PostPage({ params }: PageProps) {
               alt={post.frontmatter.title}
               width={800}
               height={400}
-              className="mt-6 rounded-lg w-full"
+              unoptimized={post.frontmatter.image.startsWith("http")}
+              className="mt-6 w-full"
             />
           )}
         </header>
-        <div className="prose-headings:font-bold prose-p:text-foreground prose-a:text-blue-600 prose-strong:text-foreground">
+        <div className="prose">
           <MDXContent />
         </div>
       </article>
-    </div>
+    </Container>
   );
 }
 

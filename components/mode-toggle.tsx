@@ -1,80 +1,47 @@
 "use client"
 
 import * as React from "react"
-import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 
-import { Button } from "@/components/ui/button"
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { Kbd } from "@/components/ui/kbd"
+const ORDER = ["system", "light", "dark"] as const
+const LABEL: Record<string, string> = { system: "System", light: "Light", dark: "Dark" }
 
 export function ModeToggle() {
-    const { theme, setTheme } = useTheme()
-    const [mounted, setMounted] = React.useState(false)
+  const { theme, setTheme, resolvedTheme } = useTheme()
+  const [mounted, setMounted] = React.useState(false)
 
-    React.useEffect(() => {
-        setMounted(true)
-    }, [])
+  React.useEffect(() => setMounted(true), [])
 
-    React.useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            // Ignore if input/textarea is focused
-            if (
-                e.target instanceof HTMLInputElement ||
-                e.target instanceof HTMLTextAreaElement ||
-                e.target instanceof HTMLSelectElement
-            ) {
-                return
-            }
-
-            if (e.key.toLowerCase() === 'd') {
-                setTheme(prev => prev === 'dark' ? 'light' : 'dark')
-            }
-        }
-
-        window.addEventListener('keydown', handleKeyDown)
-        return () => window.removeEventListener('keydown', handleKeyDown)
-    }, [setTheme])
-
-    const toggleTheme = () => {
-        setTheme(theme === "dark" ? "light" : "dark")
+  // "D" flips between light and dark, as before.
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const t = e.target
+      if (
+        t instanceof HTMLInputElement ||
+        t instanceof HTMLTextAreaElement ||
+        t instanceof HTMLSelectElement ||
+        (t instanceof HTMLElement && t.isContentEditable) ||
+        e.metaKey || e.ctrlKey || e.altKey
+      ) return
+      if (e.key.toLowerCase() === "d") {
+        setTheme(resolvedTheme === "dark" ? "light" : "dark")
+      }
     }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [setTheme, resolvedTheme])
 
-    // Prevent hydration mismatch by rendering a placeholder or sticking to one state until mounted
-    // However, for the icon toggle animation to work correctly without flickering, 
-    // we can just render the button. The icons use CSS transitions generally.
-    if (!mounted) {
-        return (
-            <Button variant="ghost" size="sm" className="gap-1.5 h-9 px-2" disabled>
-                <Sun className="h-[1.2rem] w-[1.2rem]" />
-                <Kbd className="h-4 min-w-4 text-[10px]">D</Kbd>
-                <span className="sr-only">Toggle theme</span>
-            </Button>
-        )
-    }
+  const current = mounted && theme ? theme : "system"
+  const next = ORDER[(ORDER.indexOf(current as (typeof ORDER)[number]) + 1) % ORDER.length]
 
-    return (
-        <Tooltip>
-            <TooltipTrigger asChild>
-                <Button variant="ghost" size="sm" className="gap-1.5 h-9 px-2" onClick={toggleTheme}>
-                    <span className="relative h-[1.2rem] w-[1.2rem]">
-                        <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                        <Moon className="absolute inset-0 h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                    </span>
-                    <Kbd className="h-4 min-w-4 text-[10px]">D</Kbd>
-                    <span className="sr-only">Toggle theme</span>
-                </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-                <p className="flex items-center gap-2">
-                    Switch Theme
-                    <Kbd>D</Kbd>
-                </p>
-            </TooltipContent>
-        </Tooltip>
-    )
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(next)}
+      className="hover:text-muted-foreground"
+      aria-label={`Theme: ${LABEL[current]}. Switch to ${LABEL[next]}. Shortcut: D`}
+    >
+      {LABEL[current]}
+    </button>
+  )
 }

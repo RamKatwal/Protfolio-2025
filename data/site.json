@@ -1,0 +1,12 @@
+{
+  "name": "Ram Katwal",
+  "role": "Design Engineer at GCS",
+  "location": "Kathmandu, Nepal.",
+  "email": "TODO(ram)",
+  "socials": [
+    { "label": "Dribbble", "handle": "@ramkatwal", "href": "https://dribbble.com/ramkatwal" },
+    { "label": "GitHub", "handle": "@RamKatwal", "href": "https://github.com/RamKatwal" },
+    { "label": "X", "handle": "@visualsofalex11", "href": "https://x.com/visualsofalex11" },
+    { "label": "LinkedIn", "handle": "@ram-katwal", "href": "https://www.linkedin.com/in/ram-katwal/" }
+  ]
+}
