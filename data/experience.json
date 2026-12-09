@@ -1,48 +1,59 @@
 [
   {
-    "id": 1,
-    "title": "Design Engineer",
+    "company": "AITC",
+    "role": "UI/UX Designer",
+    "startDate": "2022-08",
+    "endDate": null,
+    "logo": "/images/aitclogo.png",
+    "points": [
+      "TODO(ram): Products you designed (AITC Homes app, AMS billing, Guard app).",
+      "TODO(ram): Design system work.",
+      "TODO(ram): Research and usability testing.",
+      "TODO(ram): How you worked with developers.",
+      "TODO(ram): Confirm AITC is still current alongside GCS; set endDate if not."
+    ],
+    "tools": [
+      "TODO(ram): tools, e.g. Figma"
+    ]
+  },
+  {
     "company": "GCS",
-    "period": "Sep 2025 - Present",
+    "role": "Design Engineer",
+    "startDate": "2025-09",
+    "endDate": null,
     "logo": "/images/GCSlogo.png",
     "points": [
       "Updated HTML, CSS, and JavaScript to revamp the UI of the MIS (Management Information System).",
       "Redesigned layout and styling to improve user experience (better responsiveness, cleaner visual hierarchy, updated UI components)."
+    ],
+    "tools": [
+      "TODO(ram): tools, e.g. Figma"
     ]
   },
   {
-    "id": 2,
-    "title": "UI/UXDesigner",
-    "company": "AITC",
-    "period": "August 2022 - Present",
-    "logo": "/images/aitclogo.png",
-    "points": [
-      "Developed responsive web applications using React and TypeScript",
-      "Implemented state management solutions using Redux",
-      "Optimized bundle size and improved page load times",
-      "Worked on cross-functional teams to deliver high-quality products"
-    ]
-  },
-
-  {
-    "id": 3,
-    "title": "Design Instructor",
     "company": "Broadway Infosys",
-    "period": "May 2025 - Aug 2025",
+    "role": "Design Instructor",
+    "startDate": "2025-05",
+    "endDate": "2025-08",
     "logo": "/images/Broadway.svg",
     "points": [
-      "Conducting interactive workshops and live sessions for students and professionals, focusing on practical design tools like Figma"
+      "Ran interactive workshops and live sessions for students and professionals, focusing on practical design tools like Figma."
+    ],
+    "tools": [
+      "TODO(ram): tools, e.g. Figma"
     ]
   },
   {
-    "id": 4,
-    "title": "Design Mentor",
     "company": "TechManthan",
-    "period": "May 2025 - Aug 2025",
+    "role": "Design Mentor",
+    "startDate": "2025-05",
+    "endDate": "2025-08",
     "logo": "/images/techmanthanlogo.png",
     "points": [
-      "Mentored interns in Tech Manthan’s flagship “ARC 2025” 90‑day UI/UX Design track"
+      "Mentored interns in Tech Manthan’s flagship “ARC 2025” 90‑day UI/UX Design track"
+    ],
+    "tools": [
+      "TODO(ram): tools, e.g. Figma"
     ]
   }
-
 ]

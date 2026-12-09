@@ -1,80 +1,70 @@
 "use client"
 
 import * as React from "react"
-import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
+import { Monitor, Moon, Sun } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipTrigger,
-} from "@/app/components/ui/tooltip"
-import { Kbd } from "@/components/ui/kbd"
+const OPTIONS = [
+  { id: "light", label: "Light", Icon: Sun },
+  { id: "dark", label: "Dark", Icon: Moon },
+  { id: "system", label: "System", Icon: Monitor },
+] as const
 
 export function ModeToggle() {
-    const { theme, setTheme } = useTheme()
-    const [mounted, setMounted] = React.useState(false)
+  const { theme, setTheme, resolvedTheme } = useTheme()
+  const [mounted, setMounted] = React.useState(false)
 
-    React.useEffect(() => {
-        setMounted(true)
-    }, [])
+  React.useEffect(() => setMounted(true), [])
 
-    React.useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            // Ignore if input/textarea is focused
-            if (
-                e.target instanceof HTMLInputElement ||
-                e.target instanceof HTMLTextAreaElement ||
-                e.target instanceof HTMLSelectElement
-            ) {
-                return
-            }
-
-            if (e.key.toLowerCase() === 'd') {
-                setTheme(prev => prev === 'dark' ? 'light' : 'dark')
-            }
-        }
-
-        window.addEventListener('keydown', handleKeyDown)
-        return () => window.removeEventListener('keydown', handleKeyDown)
-    }, [setTheme])
-
-    const toggleTheme = () => {
-        setTheme(theme === "dark" ? "light" : "dark")
+  // "D" flips between light and dark, as before.
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const t = e.target
+      if (
+        t instanceof HTMLInputElement ||
+        t instanceof HTMLTextAreaElement ||
+        t instanceof HTMLSelectElement ||
+        (t instanceof HTMLElement && t.isContentEditable) ||
+        e.metaKey || e.ctrlKey || e.altKey
+      ) return
+      if (e.key.toLowerCase() === "d") {
+        setTheme(resolvedTheme === "dark" ? "light" : "dark")
+      }
     }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [setTheme, resolvedTheme])
 
-    // Prevent hydration mismatch by rendering a placeholder or sticking to one state until mounted
-    // However, for the icon toggle animation to work correctly without flickering, 
-    // we can just render the button. The icons use CSS transitions generally.
-    if (!mounted) {
+  const current = mounted ? theme ?? "system" : null
+  const index = OPTIONS.findIndex((o) => o.id === current)
+
+  return (
+    <div role="radiogroup" aria-label="Theme" className="relative inline-flex">
+      {index >= 0 && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 h-7 w-7 rounded-lg bg-neutral-100 transition-transform duration-200 ease-out motion-reduce:transition-none dark:bg-neutral-800"
+          style={{ transform: `translateX(${index * 28}px)` }}
+        />
+      )}
+      {OPTIONS.map(({ id, label, Icon }) => {
+        const checked = id === current
         return (
-            <Button variant="ghost" size="sm" className="gap-1.5 h-9 px-2" disabled>
-                <Sun className="h-[1.2rem] w-[1.2rem]" />
-                <Kbd className="h-4 min-w-4 text-[10px]">D</Kbd>
-                <span className="sr-only">Toggle theme</span>
-            </Button>
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={checked}
+            aria-label={`Switch to ${label} theme`}
+            title={id === "system" ? label : `${label} (D)`}
+            data-checked={checked}
+            onClick={() => setTheme(id)}
+            className="relative z-10 inline-flex h-7 w-7 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-100 hover:text-foreground focus-visible:outline-2 data-[checked=true]:text-foreground"
+          >
+            <Icon className="size-4" aria-hidden="true" />
+          </button>
         )
-    }
-
-    return (
-        <Tooltip>
-            <TooltipTrigger asChild>
-                <Button variant="ghost" size="sm" className="gap-1.5 h-9 px-2" onClick={toggleTheme}>
-                    <span className="relative h-[1.2rem] w-[1.2rem]">
-                        <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                        <Moon className="absolute inset-0 h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                    </span>
-                    <Kbd className="h-4 min-w-4 text-[10px]">D</Kbd>
-                    <span className="sr-only">Toggle theme</span>
-                </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-                <p className="flex items-center gap-2">
-                    Switch Theme
-                    <Kbd>D</Kbd>
-                </p>
-            </TooltipContent>
-        </Tooltip>
-    )
+      })}
+    </div>
+  )
 }

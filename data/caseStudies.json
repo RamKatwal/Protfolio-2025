@@ -1,53 +1,62 @@
 [
   {
-    "id": 1,
     "title": "AMS Billing Feature",
     "description": "Send bulk invoices to residents in societies",
     "logo": "/images/aitchomeslogo.png",
-    "previewImage": "/images/Casestudy_aitchomes.png",
-
+    "href": "https://www.figma.com/proto/xpoYzdZIjx22jO3NjcCCjY/Presentation?node-id=2031-34801&viewport=470%2C166%2C0.19&t=AKYIMnMS0zWi85df-0&scaling=contain&content-scaling=fixed&starting-point-node-id=2031%3A34801",
     "links": [
-      { "label": "Case Study", "url": "https://www.figma.com/proto/xpoYzdZIjx22jO3NjcCCjY/Presentation?node-id=2031-34801&viewport=470%2C166%2C0.19&t=AKYIMnMS0zWi85df-0&scaling=contain&content-scaling=fixed&starting-point-node-id=2031%3A34801" },
-      { "label": "Live Site", "url": "https://societypanel.aitc.ai/login" },
-      {"label": "Notion", "url": "https://beneficial-ricotta-c8e.notion.site/Bill-Management-Society-1de1cc76320a8069a90ac08f398688d0?pvs=74"}
+      {
+        "label": "Case study",
+        "url": "https://www.figma.com/proto/xpoYzdZIjx22jO3NjcCCjY/Presentation?node-id=2031-34801&viewport=470%2C166%2C0.19&t=AKYIMnMS0zWi85df-0&scaling=contain&content-scaling=fixed&starting-point-node-id=2031%3A34801"
+      },
+      {
+        "label": "Product (login required)",
+        "url": "https://societypanel.aitc.ai/login"
+      },
+      {
+        "label": "Notion",
+        "url": "https://beneficial-ricotta-c8e.notion.site/Bill-Management-Society-1de1cc76320a8069a90ac08f398688d0?pvs=74"
+      }
     ]
   },
-  
   {
-    "id": 2,
     "title": "Design System for ASUH MIS",
     "description": "Creating a scalable design system for MIS",
-    "logo": "/images/ASUHMIS logo.png",
-    "previewImage": "/images/Casestudy_aitchomes.png",
-
+    "logo": "/images/asuh-mis-logo.png",
+    "href": "https://www.figma.com/design/fCE7X61Bnn5lLq4qLjsjCN/ASUH-MIS-Design-System?node-id=0-1&t=gOSWTsX1ShxkGYxF-1",
     "links": [
-      { "label": "Figma Link", "url": "https://www.figma.com/design/fCE7X61Bnn5lLq4qLjsjCN/ASUH-MIS-Design-System?node-id=0-1&t=gOSWTsX1ShxkGYxF-1" }
+      {
+        "label": "Figma",
+        "url": "https://www.figma.com/design/fCE7X61Bnn5lLq4qLjsjCN/ASUH-MIS-Design-System?node-id=0-1&t=gOSWTsX1ShxkGYxF-1"
+      }
     ]
   },
-
   {
-    "id": 3,
     "title": "AITC Homes App",
     "description": "An app for residents living in societies.",
     "logo": "/images/aitchomeslogo.png",
-    "previewImage": "/images/Casestudy_aitchomes.png",
-
+    "href": "https://beneficial-ricotta-c8e.notion.site/AITC-Homes-1c6f49cc6cbd4473997618be93fe9869",
     "links": [
-      { "label": "Case Study", "url": "https://beneficial-ricotta-c8e.notion.site/AITC-Homes-1c6f49cc6cbd4473997618be93fe9869" },
-      { "label": "Site", "url": "https://aitchomes.com" }
+      {
+        "label": "Case study",
+        "url": "https://beneficial-ricotta-c8e.notion.site/AITC-Homes-1c6f49cc6cbd4473997618be93fe9869"
+      },
+      {
+        "label": "Live site",
+        "url": "https://aitchomes.com"
+      }
     ]
   },
-
   {
-    "id": 4,
     "title": "Websites",
     "description": "Collections of websites I have designed and developed",
-    "logo": "/linear.svg",
-    "previewImage": "/images/Casestudy_aitchomes.png",
-
+    "logo": "/images/ramlogo.png",
+    "href": "https://www.figma.com/proto/JkX89pTAG3IzhgZA25Nwhu/All-Sites-Collections?node-id=18-18120&t=vTDrHFRYcn0KSfa0-1",
     "links": [
-      { "label": "Site", "url": "https://www.figma.com/proto/JkX89pTAG3IzhgZA25Nwhu/All-Sites-Collections?node-id=18-18120&t=vTDrHFRYcn0KSfa0-1" }
+      {
+        "label": "Figma",
+        "url": "https://www.figma.com/proto/JkX89pTAG3IzhgZA25Nwhu/All-Sites-Collections?node-id=18-18120&t=vTDrHFRYcn0KSfa0-1"
+      }
     ]
   }
 ]
-

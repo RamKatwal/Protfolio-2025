@@ -1,18 +1,15 @@
 [
   {
-    "id": 1,
     "title": "Design.Web",
     "description": "Curated sites from the internet",
     "url": "https://www.designdotweb.site/",
-    "logo": "/images/Designdotweb logo.svg"
+    "logo": "/images/designdotweb-logo.svg"
   },
   {
-    "id": 2,
     "title": "Design.Pin",
-    "description": "Minimal Bookmarks Site",
+    "description": "Minimal bookmarks site",
     "url": "https://www.designdotpin.site/",
-    "logo": "/images/Desigdotpin.svg",
-    "tag": "LAUNCH NOW"
+    "logo": "/images/designdotpin-logo.svg",
+    "tag": "New"
   }
 ]
-

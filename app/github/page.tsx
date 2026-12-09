@@ -1,19 +1,21 @@
-import type { Metadata } from 'next';
-import GitHubContributions from '@/app/components/common/GitHubContributions';
-
-const GITHUB_USERNAME = 'RamKatwal';
+import type { Metadata } from "next";
+import GitHubContributions from "@/app/components/common/GitHubContributions";
+import { Section } from "@/components/site/Section";
+import site from "@/data/site.json";
 
 export const metadata: Metadata = {
-  title: 'GitHub',
-  description: 'GitHub contribution activity',
+  title: "GitHub",
+  description: "Ram Katwal's GitHub contribution activity over the last year.",
+  alternates: { canonical: "/github" },
 };
+
+const github = site.socials.find((s) => s.label === "GitHub")!;
+const username = github.handle.replace(/^@/, "");
 
 export default function GitHubPage() {
   return (
-    <div className="w-full min-h-[calc(100vh-56px)] bg-background text-foreground flex">
-      <div className="w-full max-w-4xl min-h-[calc(100vh-56px)] bg-background flex flex-col items-start border-r border-border">
-        <GitHubContributions username={GITHUB_USERNAME} isEmbedded />
-      </div>
-    </div>
+    <Section title="GitHub" id="github" cta={{ href: github.href, label: "Follow on GitHub", external: true }}>
+      <GitHubContributions username={username} />
+    </Section>
   );
 }
