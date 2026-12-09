@@ -13,11 +13,11 @@ const WritingFeed: React.FC<WritingFeedProps> = ({ posts }) => {
   const pathname = usePathname();
 
   return (
-    <div className="flex flex-col h-full border-r border-gray-100 bg-white">
+    <div className="flex flex-col h-full border-r border-separator bg-background">
       {/* Header Section */}
-      {/* <div className="sticky top-0 z-10 bg-white/90 backdrop-blur-sm px-6 py-5 flex items-center justify-between border-b border-gray-50">
-        <h2 className="text-sm font-bold text-gray-900">Writing</h2>
-        <button className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-200 text-[11px] font-medium text-gray-600 hover:border-gray-300 hover:text-gray-900 transition-colors">
+      {/* <div className="sticky top-0 z-10 bg-background/90 backdrop-blur-sm px-6 py-5 flex items-center justify-between border-b border-separator">
+        <h2 className="text-sm font-bold text-foreground">Writing</h2>
+        <button className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-separator text-[11px] font-medium text-muted-foreground hover:border-separator hover:text-foreground transition-colors">
           <Rss size={12} strokeWidth={2.5} />
           RSS feed
         </button>
@@ -36,26 +36,26 @@ const WritingFeed: React.FC<WritingFeedProps> = ({ posts }) => {
               href={postPath}
               className={`
                 block group relative p-4 rounded-xl cursor-pointer transition-all duration-200 ease-in-out
-                ${isActive ? 'bg-black text-white shadow-lg' : 'hover:bg-gray-100 text-gray-900 bg-transparent'}
+                ${isActive ? 'bg-muted text-foreground shadow-lg' : 'hover:bg-muted text-foreground bg-transparent'}
               `}
             >
-              <h3 className={`text-[15px] font-semibold leading-snug mb-2 ${isActive ? 'text-white' : 'text-gray-900'}`}>
+              <h3 className={`text-[15px] font-semibold leading-snug mb-2 ${isActive ? 'text-white' : 'text-foreground'}`}>
                 {post.title}
               </h3>
               
               <div className="flex items-center gap-2 text-[13px]">
-                <span className={isActive ? 'text-gray-400' : 'text-gray-500'}>
+                <span className={isActive ? 'text-muted-foreground' : 'text-muted-foreground'}>
                   {post.date}
                 </span>
-                <span className={isActive ? 'text-gray-600' : 'text-gray-300'}>•</span>
-                <span className={isActive ? 'text-gray-400' : 'text-gray-500'}>
+                <span className={isActive ? 'text-muted-foreground' : 'text-muted-foreground'}>•</span>
+                <span className={isActive ? 'text-muted-foreground' : 'text-muted-foreground'}>
                   {post.views}
                 </span>
               </div>
 
-              {/* Subtle accent for active state */}
+              {/* Active state indicator */}
               {isActive && (
-                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full bg-white/10 hidden" />
+                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full bg-background/10 hidden" />
               )}
             </Link>
           );

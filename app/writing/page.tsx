@@ -16,8 +16,8 @@ export default async function WritingPage() {
   // }));
 
   return (
-    <div className="max-w-[35vw] h-full bg-white flex flex-col items-center justify-center border-r border-gray-200">
-      <p className="text-xs text-gray-500">Soon</p>
+    <div className="max-w-[35vw] h-full bg-background flex flex-col items-center justify-center border-r border-separator">
+      <p className="text-xs text-muted-foreground">Soon</p>
     </div>
   );
 }

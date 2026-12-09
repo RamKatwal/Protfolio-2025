@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function GitHubPage() {
   return (
     <div className="w-full min-h-[calc(100vh-56px)] bg-background text-foreground flex">
-      <div className="w-full max-w-4xl min-h-[calc(100vh-56px)] bg-background flex flex-col items-start border-r border-border">
+      <div className="w-full max-w-4xl min-h-[calc(100vh-56px)] bg-background flex flex-col items-start border-r border-separator">
         <GitHubContributions username={GITHUB_USERNAME} isEmbedded />
       </div>
     </div>

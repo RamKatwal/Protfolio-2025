@@ -12,13 +12,13 @@ export default function Home() {
     <>
       <div className="w-full min-h-[calc(100vh-56px)] flex bg-background text-foreground">
         {/* Main Content - max width, vertical border full to viewport */}
-        <div className="w-full max-w-3xl min-h-[calc(100vh-56px)] bg-background flex flex-col items-start overflow-y-auto overscroll-contain scroll-smooth thin-scrollbar border-r border-border">
+        <div className="w-full max-w-3xl min-h-[calc(100vh-56px)] bg-background flex flex-col items-start overflow-y-auto overscroll-contain scroll-smooth  border-r border-separator">
           <div className="w-full flex flex-col">
             <ScrollReveal delay={0}>
               <div className="w-full pt-2 pb-4 px-2">
                 <div className="flex gap-3 items-top">
                   {/* Logo */}
-                  <div className="flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden border border-border flex items-center justify-center bg-muted">
+                  <div className="flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden border border-separator flex items-center justify-center bg-muted">
                     <Image
                       src="/images/ramlogo.png"
                       alt="Profile"

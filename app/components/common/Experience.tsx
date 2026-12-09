@@ -16,11 +16,11 @@ interface ExperienceItemProps {
 
 const ExperienceItem: React.FC<ExperienceItemProps> = ({ experience, isOpen, onToggle }) => {
   return (
-    <div className="border-b border-border last:border-b-0">
+    <div className="border-b border-separator last:border-b-0">
       <div className="flex gap-3 items-start">
         {/* Logo */}
         {experience.logo && (
-          <div className="flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden border border-border flex items-center justify-center bg-muted mt-3">
+          <div className="flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden border border-separator flex items-center justify-center bg-muted mt-3">
             <Image
               src={experience.logo}
               alt={`${experience.company} logo`}

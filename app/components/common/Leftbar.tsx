@@ -19,8 +19,8 @@ const NavItem = ({ icon, label, href, isActive = false, onNavigate }: NavItemPro
         <Link href={href} className="w-full" onClick={onNavigate}>
             <div
                 className={`box-border content-stretch flex gap-[8px] h-[36px] items-center px-[16px] py-[8px] relative rounded-[6px] shrink-0 w-full cursor-pointer transition-all duration-200 ease-in-out ${isActive
-                    ? 'bg-accent text-foreground shadow-sm'
-                    : 'bg-transparent hover:bg-accent hover:text-accent-foreground text-foreground'
+                    ? ' text-foreground shadow-sm'
+                    : 'bg-transparent text-foreground'
                     }`}
             >
                 <div className={`relative shrink-0 size-[16px] ${isActive ? 'text-foreground' : 'text-foreground'}`}>
@@ -68,17 +68,17 @@ const Leftbar: React.FC<LeftbarProps> = ({ isOpen, onClose }) => {
 
             {/* Sidebar */}
             <div
-                className={`fixed left-0 top-0 h-screen z-50 bg-background w-[200px] border-r border-border flex flex-col items-start transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+                className={`fixed left-0 top-0 h-screen z-50 bg-background w-[200px] border-r border-separator flex flex-col items-start transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
                     }`}
             >
                 {/* Mobile close button */}
-                <div className="flex items-center justify-between w-full px-4 py-3.5 border-b border-border md:hidden">
+                <div className="flex items-center justify-between w-full px-4 py-3.5 border-b border-separator md:hidden">
                     <p className="font-semibold text-sm text-foreground">
                         Ram Katwal
                     </p>
                     <button
                         onClick={onClose}
-                        className="p-1 rounded-md hover:bg-accent transition-colors"
+                        className="p-1 rounded-md transition-colors"
                         aria-label="Close menu"
                     >
                         <X className="w-5 h-5 text-foreground" />
@@ -86,7 +86,7 @@ const Leftbar: React.FC<LeftbarProps> = ({ isOpen, onClose }) => {
                 </div>
 
                 {/* Desktop title */}
-                <p className="hidden md:flex w-full font-semibold text-sm text-foreground px-4 h-14 border-b border-border items-center">
+                <p className="hidden md:flex w-full font-semibold text-sm text-foreground px-4 h-14 border-b border-separator items-center">
                     Ram Katwal
                 </p>
 
@@ -107,7 +107,7 @@ const Leftbar: React.FC<LeftbarProps> = ({ isOpen, onClose }) => {
                         className="w-full"
                         onClick={onClose}
                     >
-                        <div className="box-border content-stretch flex gap-[8px] h-[36px] items-center px-[16px] py-[8px] relative rounded-[6px] shrink-0 w-full cursor-pointer transition-all duration-200 ease-in-out bg-transparent hover:bg-accent hover:text-accent-foreground text-foreground">
+                        <div className="box-border content-stretch flex gap-[8px] h-[36px] items-center px-[16px] py-[8px] relative rounded-[6px] shrink-0 w-full cursor-pointer transition-all duration-200 ease-in-out bg-transparent text-foreground">
                             <div className="relative shrink-0 size-[16px] text-foreground">
                                 <Bookmark size={16} />
                             </div>
@@ -117,7 +117,7 @@ const Leftbar: React.FC<LeftbarProps> = ({ isOpen, onClose }) => {
                 </div>
 
                 {/* Social Links at bottom */}
-                <div className="w-full px-4 py-4 border-t border-border">
+                <div className="w-full px-4 py-4 border-t border-separator">
                     <div className="flex items-center gap-2">
                         {socialLinks.map((link) => (
                             <a
@@ -125,7 +125,7 @@ const Leftbar: React.FC<LeftbarProps> = ({ isOpen, onClose }) => {
                                 href={link.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-2 text-muted-foreground hover:text-foreground hover:bg-accent rounded-md transition-all duration-200"
+                                className="p-2 text-muted-foreground hover:text-foreground rounded-md transition-all duration-200"
                                 title={link.name}
                             >
                                 <link.icon size={16} />

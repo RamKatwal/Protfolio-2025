@@ -39,7 +39,7 @@ const isValidHttpUrl = (str: string): boolean => {
 export function LinkPreview({
   href,
   children,
-  className = " z-[999] cursor-pointer rounded-md bg-gray-100 px-2 py-0.5 text-sm font-medium text-gray-700 transition-all hover:bg-gray-200 hover:text-gray-900 inline-block",
+  className = " z-[999] cursor-pointer rounded-sm bg-muted px-1 text-foreground transition-colors inline-block",
 }: LinkPreviewProps) {
   const elementRef = useRef<HTMLAnchorElement>(null);
   const [isInView, setIsInView] = useState(false);
@@ -268,7 +268,7 @@ export function LinkPreview({
                     onError={() => setValidFavicon(false)}
                   />
                 ) : (
-                  <Globe className="size-5 text-gray-400" />
+                  <Globe className="size-5 text-muted-foreground" />
                 )}
                 {metadata.website_name && (
                   <div className="truncate text-sm font-semibold">
@@ -287,20 +287,20 @@ export function LinkPreview({
 
             {/* Description */}
             {metadata.description && (
-              <div className="line-clamp-3 text-xs text-gray-400 w-full">
+              <div className="line-clamp-3 text-xs text-muted-foreground w-full">
                 {metadata.description}
               </div>
             )}
 
             {/* URL Link */}
-            <div className="truncate text-xs text-primary">
+            <div className="truncate text-xs text-foreground">
               {href.replace("https://", "").replace("http://", "")}
             </div>
           </div>
         ) : (
           <div className="flex items-center gap-2 p-3">
-            <Globe className="size-4 text-gray-400" />
-            <span className="text-sm text-gray-400">No preview available</span>
+            <Globe className="size-4 text-muted-foreground" />
+            <span className="text-sm text-muted-foreground">No preview available</span>
           </div>
         )}
       </TooltipContent>

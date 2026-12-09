@@ -45,7 +45,7 @@ export default async function PostPage({ params }: PageProps) {
       <article className="prose prose-lg max-w-none">
         <header className="mb-8">
           <h1 className="text-4xl font-bold mb-4">{post.frontmatter.title}</h1>
-          <div className="flex items-center gap-4 text-sm text-gray-600">
+          <div className="flex items-center gap-4 text-sm text-muted-foreground">
             <time>{post.frontmatter.date}</time>
             <span>•</span>
             <span>{post.frontmatter.views}</span>
@@ -60,7 +60,7 @@ export default async function PostPage({ params }: PageProps) {
             />
           )}
         </header>
-        <div className="prose-headings:font-bold prose-p:text-gray-700 prose-a:text-blue-600 prose-strong:text-gray-900">
+        <div className="prose-headings:font-bold prose-p:text-foreground prose-a:text-blue-600 prose-strong:text-foreground">
           <MDXContent />
         </div>
       </article>

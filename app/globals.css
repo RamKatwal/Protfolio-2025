@@ -1,192 +1,171 @@
 @import "tailwindcss";
 
-:root {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
-  --dot-color: #e5e7eb;
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
-  --primary: 240 5.9% 10%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
-  --accent: 240 4.8% 95.9%;
-  --accent-foreground: 240 5.9% 10%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 240 10% 3.9%;
-  --radius: 0.5rem;
+@custom-variant dark (&:where(.dark, .dark *));
 
-  /* Font Weights */
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
+@theme {
+  --font-*: initial;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-separator: var(--separator);
+  --color-red: var(--red);
+  --color-green: var(--green);
+  --color-purple: var(--purple);
+  --color-blue: var(--blue);
 }
 
-@theme inline {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --font-sans: var(--font-inter);
+:root {
+  --background: var(--color-zinc-50);
+  --foreground: var(--color-zinc-800);
+  --muted: var(--color-zinc-200);
+  --muted-foreground: var(--color-zinc-500);
+  --separator: var(--color-zinc-200);
+  --red: var(--color-red-600);
+  --green: var(--color-green-600);
+  --purple: var(--color-purple-600);
+  --blue: var(--color-blue-600);
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11L11 5M6 5h5v5'/%3E%3C/svg%3E");
 }
 
 .dark {
-  --background: 240 10% 3.9%;
-  --foreground: 0 0% 98%;
-  --dot-color: #27272a;
-  --card: 240 10% 3.9%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 0 0% 98%;
-  --primary-foreground: 240 5.9% 10%;
-  --secondary: 240 3.7% 15.9%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  --accent: 240 3.7% 15.9%;
-  --accent-foreground: 0 0% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --ring: 240 4.9% 83.9%;
+  --background: var(--color-zinc-950);
+  --foreground: var(--color-zinc-50);
+  --muted: var(--color-zinc-800);
+  --muted-foreground: var(--color-zinc-400);
+  --separator: var(--color-zinc-800);
+  --red: var(--color-red-500);
+  --green: var(--color-green-500);
+  --purple: var(--color-purple-500);
+  --blue: var(--color-blue-500);
 }
 
-html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-  width: 100%;
-  -webkit-overflow-scrolling: touch;
-}
-
-body {
-  overflow-x: hidden;
-  width: 100%;
-  -webkit-overflow-scrolling: touch;
-}
-
-body {
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 14px;
-  /* Reduced base font size from default 16px */
-}
-
-/* Animated Border Line Effect */
-@keyframes borderLineMove {
-  0% {
-    background-position: -100% 0%;
+@layer base {
+  html,
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
   }
 
-  100% {
-    background-position: 100% 0%;
-  }
-}
-
-@keyframes borderTop {
-  0% {
-    transform: translateX(-100%);
+  html {
+    height: 100%;
   }
 
-  100% {
-    transform: translateX(100%);
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-separator);
+  }
+
+  /* External link arrow. The no-break space keeps the arrow on the same line as the last word. */
+  a[target="_blank"]:not(:has(svg))::after {
+    content: "\00a0";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-left: -0.15em;
+    vertical-align: -0.125em;
+    background-color: currentColor;
+    mask: var(--arrow) no-repeat center / 0.75em;
+    -webkit-mask: var(--arrow) no-repeat center / 0.75em;
+  }
+
+  mark,
+  :not(pre) > code {
+    border-radius: var(--radius-sm);
+    background: var(--color-muted);
+    color: var(--color-foreground);
+    padding-inline: --spacing(1);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 4px;
   }
 }
 
-@keyframes borderBottom {
-  0% {
-    transform: translateX(100%);
+@layer components {
+  .prose {
+    --gap: 5;
+    color: var(--color-muted-foreground);
+
+    & > * + * {
+      margin-top: --spacing(var(--gap));
+    }
+
+    & a {
+      color: var(--color-foreground);
+      text-decoration: underline;
+      text-decoration-color: var(--color-muted-foreground);
+      text-underline-offset: 2px;
+    }
+
+    & a:hover {
+      text-decoration-color: var(--color-foreground);
+    }
+
+    & strong {
+      color: var(--color-foreground);
+      font-weight: 500;
+    }
+
+    & ul,
+    & ol {
+      display: flex;
+      flex-direction: column;
+      gap: --spacing(2);
+    }
+
+    & li {
+      position: relative;
+      padding-left: --spacing(4);
+    }
+
+    & li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+    }
+
+    & blockquote {
+      position: relative;
+      padding-left: --spacing(4);
+    }
+
+    & blockquote::before {
+      content: "»";
+      position: absolute;
+      left: 0;
+    }
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-color: var(--color-background);
+    background-image: repeating-conic-gradient(var(--color-muted) 0 25%, transparent 0 50%);
+    background-size: 16px 16px;
   }
 
-  100% {
-    transform: translateX(-100%);
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
-@keyframes borderLeft {
-  0% {
-    transform: translateY(100%);
-  }
-
-  100% {
-    transform: translateY(-100%);
-  }
-}
-
-@keyframes borderRight {
-  0% {
-    transform: translateY(-100%);
-  }
-
-  100% {
-    transform: translateY(100%);
-  }
-}
-
-
-/* Custom thin scrollbar styling */
-.thin-scrollbar::-webkit-scrollbar {
-  width: 6px;
-}
-
-.thin-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.thin-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
-}
-
-.thin-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.2);
-}
-
-/* Firefox scrollbar styling */
-.thin-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
-}
-
-/* Hide scrollbar completely */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Infinite projects marquee animation */
+/* Projects marquee — temporary until it is replaced in task 5 */
 .marquee-content {
   animation: projects-marquee 100s linear infinite;
 }
@@ -199,10 +178,13 @@ body {
   from {
     transform: translateX(0);
   }
-
   to {
-    /* Move exactly 50% (one set out of two) to create seamless infinite loop */
-    /* When the first set moves completely off-screen, the second identical set is in the exact same position */
     transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-content {
+    animation: none;
   }
 }

@@ -333,7 +333,7 @@ const ProjectsMarquee: React.FC = () => {
   if (!projects.length) return null;
 
   return (
-    <section className="w-full py-4 px-2 border-t border-border">
+    <section className="w-full py-4 px-2 border-t border-separator">
       <h2 className="text-sm font-bold mb-2">Projects</h2>
       {/* <p className="text-muted-foreground mb-3 text-xs">
         Products I have worked on.
@@ -367,7 +367,7 @@ const ProjectsMarquee: React.FC = () => {
                 }
               }}
             >
-              <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border border-border flex items-center justify-center bg-muted transition-all duration-200 group-hover:border-border group-hover:bg-accent">
+              <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border border-separator flex items-center justify-center bg-muted transition-all duration-200 group-hover:border-separator">
                 {project.logo ? (
                   <Image
                     src={project.logo}

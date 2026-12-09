@@ -5,9 +5,9 @@ import Image from "next/image";
 
 export default function AboutPage() {
   return (
-    <div className="max-w-2xl h-full bg-background flex flex-col items-start px-4 py-2 gap-2 transition-colors duration-300 border-r border-border">
+    <div className="max-w-2xl h-full bg-background flex flex-col items-start px-4 py-2 gap-2 transition-colors duration-300 border-r border-separator">
       {/* Profile Image */}
-      <div className="w-16 h-16 rounded-xl overflow-hidden border border-border">
+      <div className="w-16 h-16 rounded-xl overflow-hidden border border-separator">
         <Image
           src="/images/Ram.png"
           alt="Ram Katwal"
@@ -31,7 +31,7 @@ export default function AboutPage() {
       {/* Masonry Grid */}
       <div className="columns-2 md:columns-3 gap-4 space-y-4 w-full py-6">
         {/* Item 1 - Image */}
-        <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
+        <div className="relative rounded-2xl overflow-hidden border border-separator break-inside-avoid">
           <Image
             src="/about/photo-01.jpg"
             alt="Gallery Image 1"
@@ -42,7 +42,7 @@ export default function AboutPage() {
         </div>
 
         {/* Item 2 - Video */}
-        <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
+        <div className="relative rounded-2xl overflow-hidden border border-separator break-inside-avoid">
           <video
             src="/about/video-01.mp4"
             className="w-full h-auto object-cover hover:scale-105 transition-transform duration-500"
@@ -54,7 +54,7 @@ export default function AboutPage() {
         </div>
 
         {/* Item 3 - Image */}
-        <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
+        <div className="relative rounded-2xl overflow-hidden border border-separator break-inside-avoid">
           <Image
             src="/about/photo-03.jpg"
             alt="Gallery Image 2"
@@ -65,7 +65,7 @@ export default function AboutPage() {
         </div>
 
         {/* Item 4 - Image */}
-        <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
+        <div className="relative rounded-2xl overflow-hidden border border-separator break-inside-avoid">
           <Image
             src="/about/photo-04.jpg"
             alt="Gallery Image 3"
@@ -76,7 +76,7 @@ export default function AboutPage() {
         </div>
 
         {/* Item 5 - New Image 1 */}
-        <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
+        <div className="relative rounded-2xl overflow-hidden border border-separator break-inside-avoid">
           <Image
             src="/about/photo-02.jpg"
             alt="Gallery Image 4"
@@ -87,7 +87,7 @@ export default function AboutPage() {
         </div>
 
         {/* Item 6 - New Image 2 */}
-        {/* <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
+        {/* <div className="relative rounded-2xl overflow-hidden border border-separator break-inside-avoid">
           <Image
             src="/about/photo-05.jpg"
             alt="Gallery Image 5"
@@ -99,7 +99,7 @@ export default function AboutPage() {
       </div>
 
       {/* Social Links */}
-      <div className="flex flex-col gap-3 pt-4 border-t border-border w-full mt-4">
+      <div className="flex flex-col gap-3 pt-4 border-t border-separator w-full mt-4">
         <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Connect</h2>
         <div className="flex gap-6">
           <Link

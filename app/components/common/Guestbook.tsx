@@ -326,9 +326,9 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
   };
 
   return (
-    <div className={`w-full ${isMobileOverlay ? 'h-screen' : 'h-[calc(100vh-56px)]'} bg-background/95 flex flex-col ${isMobileOverlay ? '' : 'border-l border-border'} overflow-hidden`}>
+    <div className={`w-full ${isMobileOverlay ? 'h-screen' : 'h-[calc(100vh-56px)]'} bg-background/95 flex flex-col ${isMobileOverlay ? '' : 'border-l border-separator'} overflow-hidden`}>
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-border flex-shrink-0">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-separator flex-shrink-0">
         <div className="flex items-center gap-2">
           <BookOpen className="w-4 h-4 text-muted-foreground" />
           <h2 className="text-xs font-semibold text-foreground">Guestbook</h2>
@@ -339,7 +339,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
             variant="ghost"
             size="icon"
             onClick={handleClose}
-            className="h-8 w-8 text-foreground hover:text-foreground hover:bg-accent"
+            className="h-8 w-8 text-foreground hover:text-foreground"
           >
             <X className="w-4 h-4 text-foreground" />
           </Button>
@@ -349,8 +349,8 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
       {/* Messages - Scrollable with padding for form */}
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 min-h-0 pb-32 md:pb-0">
         {error && (
-          <div className="mb-4 p-3 bg-destructive/10 border border-destructive/20 rounded-md">
-            <p className="text-xs text-destructive">{error}</p>
+          <div className="mb-4 p-3 border border-red/30 rounded-md">
+            <p className="text-xs text-red">{error}</p>
           </div>
         )}
         {isLoading ? (
@@ -367,7 +367,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
         ) : (
           messages.map((msg) => (
             <div key={msg.id} className="flex gap-3 group">
-              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-muted flex items-center justify-center border border-border">
+              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-muted flex items-center justify-center border border-separator">
                 <User className="w-4 h-4 text-muted-foreground" />
               </div>
               <div className="flex-1 min-w-0">
@@ -386,7 +386,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
       </div>
 
       {/* Input Form - Progressive Disclosure - Fixed at bottom on mobile */}
-      <div className={`border-t border-border p-3 bg-background flex-shrink-0 z-10 ${isMobileOverlay && !isEmbedded
+      <div className={`border-t border-separator p-3 bg-background flex-shrink-0 z-10 ${isMobileOverlay && !isEmbedded
         ? 'fixed bottom-0 left-0 right-0'
         : 'sticky bottom-0'
         }`}>
@@ -396,7 +396,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
             value={message}
             onChange={handleMessageChange}
             placeholder="Leave a message..."
-            className="text-xs resize-none transition-all duration-200 min-h-[60px] bg-background text-foreground placeholder:text-muted-foreground border-border"
+            className="text-xs resize-none transition-all duration-200 min-h-[60px] bg-background text-foreground placeholder:text-muted-foreground border-separator"
             rows={showNameInput ? 1 : 2}
             onFocus={(e) => {
               // Scroll textarea into view on mobile when focused
@@ -424,7 +424,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
                 placeholder="Your name"
                 value={name}
                 onChange={handleNameChange}
-                className="h-8 text-xs bg-background text-foreground placeholder:text-muted-foreground border-border focus-visible:ring-ring focus-visible:ring-1 transition-all duration-200"
+                className="h-8 text-xs bg-background text-foreground placeholder:text-muted-foreground border-separator transition-all duration-200"
                 onFocus={(e) => {
                   // Scroll input into view on mobile when focused
                   if (isMobileOverlay) {

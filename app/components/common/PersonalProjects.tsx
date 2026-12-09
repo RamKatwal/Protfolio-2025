@@ -17,7 +17,7 @@ const PersonalProjectItem: React.FC<PersonalProjectItemProps> = ({ project }) =>
     <div className="flex gap-3 items-start">
       {/* Logo */}
       {project.logo && (
-        <div className="flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden border border-border flex items-center justify-center bg-muted mt-3">
+        <div className="flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden border border-separator flex items-center justify-center bg-muted mt-3">
           <Image
             src={project.logo}
             alt={`${project.title} logo`}
@@ -55,7 +55,7 @@ const PersonalProjectItem: React.FC<PersonalProjectItemProps> = ({ project }) =>
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="border-b border-border last:border-b-0 block hover:bg-transparent transition-colors"
+        className="border-b border-separator last:border-b-0 block hover:bg-transparent transition-colors"
       >
         {content}
       </a>
@@ -63,7 +63,7 @@ const PersonalProjectItem: React.FC<PersonalProjectItemProps> = ({ project }) =>
   }
 
   return (
-    <div className="border-b border-border last:border-b-0">
+    <div className="border-b border-separator last:border-b-0">
       {content}
     </div>
   );
@@ -71,7 +71,7 @@ const PersonalProjectItem: React.FC<PersonalProjectItemProps> = ({ project }) =>
 
 const PersonalProjects: React.FC = () => {
   return (
-    <section className="w-full py-4 px-2 border-t border-border pb-8">
+    <section className="w-full py-4 px-2 border-t border-separator pb-8">
       <h2 className="text-sm font-bold">Personal projects</h2>
       {/* <p className="text-muted-foreground mb-2 text-xs">
         Personal projects and side work I&apos;ve built.

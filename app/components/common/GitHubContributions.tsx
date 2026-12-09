@@ -164,7 +164,7 @@ export default function GitHubContributions({
 
   const sectionClass = isEmbedded
     ? 'w-full p-4 md:p-6'
-    : 'w-full py-4 px-2 border-t border-border pb-24 md:pb-8';
+    : 'w-full py-4 px-2 border-t border-separator pb-24 md:pb-8';
 
   return (
     <section className={sectionClass}>
@@ -173,7 +173,7 @@ export default function GitHubContributions({
       )}
 
       <div className="w-full overflow-x-auto">
-        <div className="min-w-full rounded-lg border border-border bg-background p-4 min-h-[150px]">
+        <div className="min-w-full rounded-lg border border-separator bg-background p-4 min-h-[150px]">
           {isLoading && <LoadingState />}
           {error && <ErrorState />}
           {!isLoading && !error && svgContent && (

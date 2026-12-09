@@ -21,15 +21,13 @@ interface CaseStudyLinkBadgeProps {
 
 // Wrapper component to use the Badge as a clickable link
 const CaseStudyLinkBadge: React.FC<CaseStudyLinkBadgeProps> = ({ label, url }) => {
-  const variant = 'secondary';
+  const variant = 'muted';
   // Use zinc colors to ensure the "gray" look in light mode and appropriate contrast in dark mode
-  // bg-secondary is usually light gray, but we reinforce with zinc-100/200 logic if needed or rely on secondary.
   // User asked for "gray badge" and "check hover". 
-  // secondary = bg-secondary (zinc-100ish). hover = bg-secondary/80.
   // We will override hover to be darker (zinc-200) for better feedback.
   // User asked to explicitly ensure "little gray" on light hover and fix any "red" issue.
   // We use standard tailwind zinc colors.
-  const spacingClass = 'mr-2 mb-2 hover:bg-zinc-200 dark:hover:bg-zinc-700 hover:text-zinc-600 dark:hover:text-zinc-200';
+  const spacingClass = 'mr-2 mb-2 hover:text-foreground';
 
   // For "Case Study" links, bypass the password gate for now.
   if (label === 'Case Study') {
@@ -76,12 +74,12 @@ const CaseStudyItem: React.FC<CaseStudyItemProps> = ({ study }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <div className={`py-2 border-b border-border last:border-b-0 transition-all duration-200 ease-out ${isHovered ? 'bg-muted/50 rounded-lg -mx-2 px-2 shadow-sm' : ''
+    <div className={`py-2 border-b border-separator last:border-b-0 transition-all duration-200 ease-out ${isHovered ? 'bg-muted/50 rounded-lg -mx-2 px-2 shadow-sm' : ''
       }`}>
       <div className="flex gap-3">
         {/* Logo */}
         {study.logo && (
-          <div className={`flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden border flex items-center justify-center transition-all duration-200 ${isHovered ? 'border-border bg-accent shadow-sm scale-105' : 'border-border bg-muted'
+          <div className={`flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden border flex items-center justify-center transition-all duration-200 ${isHovered ? 'border-separator' : 'border-separator bg-muted'
             }`}>
             <Image
               src={study.logo}
@@ -134,7 +132,7 @@ const CaseStudyItem: React.FC<CaseStudyItemProps> = ({ study }) => {
 // Main Component: Casestudysection
 const Casestudysection: React.FC = () => {
   return (
-    <section className="w-full py-4 px-2 border-t border-border relative">
+    <section className="w-full py-4 px-2 border-t border-separator relative">
       <h2 className="font-bold mb-2">Case Studies</h2>
 
       <div>
