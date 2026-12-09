@@ -4,7 +4,6 @@ import "./globals.css";
 import { SkipLink } from "@/components/site/SkipLink";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
 
@@ -40,15 +39,13 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <TooltipProvider>
-            <SkipLink />
-            <SiteHeader />
-            <main id="main" className="flex-1">
-              {children}
-              <Analytics />
-            </main>
-            <SiteFooter />
-          </TooltipProvider>
+          <SkipLink />
+          <SiteHeader />
+          <main id="main" className="flex-1">
+            {children}
+            <Analytics />
+          </main>
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>

@@ -1,10 +1,9 @@
-import Guestbook from '@/app/components/common/Guestbook';
-import { Container } from '@/components/site/Container';
+import type { Metadata } from "next";
+import Guestbook from "@/app/components/common/Guestbook";
+
+export const metadata: Metadata = { title: "Guestbook" };
+export const dynamic = "force-dynamic";
 
 export default function GuestbookPage() {
-  return (
-    <Container>
-      <Guestbook isEmbedded />
-    </Container>
-  );
+  return <Guestbook />;
 }

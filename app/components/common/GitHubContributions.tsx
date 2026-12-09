@@ -1,198 +1,104 @@
-'use client';
+// Server component: renders the contribution graph ourselves (no injected SVG).
+type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 
-import React, { useState, useEffect, useCallback } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
+const API = "https://github-contributions-api.jogruber.de/v4";
 
-// -----------------------------------------------------------------------------
-// Constants
-// -----------------------------------------------------------------------------
-
-const GITHUB_CONTRIBUTIONS_API = 'https://github-contributions-api.deno.dev';
-const WEEK_WIDTH_PX = 14;
-const MONTH_LABELS: { name: string; week: number; offset: number }[] = [
-  { name: 'Jan', week: 0, offset: 8 },
-  { name: 'Feb', week: 4, offset: 0 },
-  { name: 'Mar', week: 9, offset: 0 },
-  { name: 'Apr', week: 13, offset: 0 },
-  { name: 'May', week: 18, offset: 0 },
-  { name: 'Jun', week: 22, offset: 0 },
-  { name: 'Jul', week: 27, offset: 0 },
-  { name: 'Aug', week: 31, offset: 0 },
-  { name: 'Sep', week: 36, offset: 0 },
-  { name: 'Oct', week: 40, offset: 0 },
-  { name: 'Nov', week: 44, offset: 0 },
-  { name: 'Dec', week: 49, offset: 0 },
-];
-const DAY_LABELS = [
-  { label: 'Mon', topPx: 17 },
-  { label: 'Wed', topPx: 51 },
-  { label: 'Fri', topPx: 82 },
+// Zinc ramp from --color-muted (empty) to --color-foreground (busiest).
+const LEVEL_BG = [
+  "var(--color-muted)",
+  "color-mix(in oklab, var(--color-foreground) 30%, var(--color-muted))",
+  "color-mix(in oklab, var(--color-foreground) 55%, var(--color-muted))",
+  "color-mix(in oklab, var(--color-foreground) 80%, var(--color-muted))",
+  "var(--color-foreground)",
 ];
 
-// -----------------------------------------------------------------------------
-// Hook
-// -----------------------------------------------------------------------------
+const monthFmt = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
+const dayFmt = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
-function useGitHubContributions(username: string) {
-  const [mounted, setMounted] = useState(false);
-  const [svgContent, setSvgContent] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const fetchGraph = useCallback(async () => {
-    if (!username) return;
-    try {
-      setIsLoading(true);
-      setError(false);
-      const url = `${GITHUB_CONTRIBUTIONS_API}/${username}.svg?year=2026&no-total=true`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('Failed to fetch');
-      const text = await res.text();
-      setSvgContent(text);
-    } catch (err) {
-      console.error('GitHub contributions fetch error:', err);
-      setError(true);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [username]);
-
-  useEffect(() => {
-    if (!mounted || !username) return;
-    fetchGraph();
-  }, [mounted, username, fetchGraph]);
-
-  return { mounted, username, svgContent, isLoading, error };
-}
-
-// -----------------------------------------------------------------------------
-// Subcomponents
-// -----------------------------------------------------------------------------
-
-function GraphDayLabels() {
-  return (
-    <div
-      className="absolute left-0 text-[10px] text-muted-foreground leading-none"
-      style={{ width: 24, paddingTop: 20 }}
-      aria-hidden
-    >
-      {DAY_LABELS.map(({ label, topPx }) => (
-        <div key={label} className="absolute left-0" style={{ top: topPx }}>
-          {label}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function GraphMonthLabels() {
-  return (
-    <div className="absolute top-0 left-0 right-0 h-5" aria-hidden>
-      {MONTH_LABELS.map((month) => (
-        <div
-          key={month.name}
-          className="text-[10px] text-muted-foreground leading-none absolute"
-          style={{
-            left: month.week * WEEK_WIDTH_PX + month.offset,
-            top: 2,
-          }}
-        >
-          {month.name}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ContributionGraph({ svgContent }: { svgContent: string }) {
-  return (
-    <div className="relative">
-      <GraphDayLabels />
-      <div className="ml-6 relative">
-        <GraphMonthLabels />
-        <div
-          className="w-full h-auto dark:opacity-80 dark:invert-[.9]"
-          style={{ marginTop: 18 }}
-          dangerouslySetInnerHTML={{ __html: svgContent }}
-        />
-      </div>
-    </div>
-  );
-}
-
-function LoadingState() {
-  return (
-    <div className="flex items-center justify-start h-32 px-4">
-      <span className="text-xs text-muted-foreground">Loading contributions…</span>
-    </div>
-  );
-}
-
-function ErrorState() {
-  return (
-    <div className="flex items-center justify-start h-32 px-4">
-      <span className="text-xs text-muted-foreground">Failed to load contributions.</span>
-    </div>
-  );
-}
-
-// -----------------------------------------------------------------------------
-// Main component
-// -----------------------------------------------------------------------------
-
-export interface GitHubContributionsProps {
-  username?: string;
-  isEmbedded?: boolean;
-}
-
-export default function GitHubContributions({
-  username: usernameProp,
-  isEmbedded = false,
-}: GitHubContributionsProps) {
-  const fallback = process.env.NEXT_PUBLIC_GITHUB_USERNAME ?? '';
-  const username = usernameProp ?? fallback;
-  const { mounted, svgContent, isLoading, error } = useGitHubContributions(username);
-
-  if (!mounted || !username) {
+async function getContributions(username: string): Promise<{ days: Day[]; total: number } | null> {
+  try {
+    const res = await fetch(`${API}/${username}?y=last`, { next: { revalidate: 60 * 60 * 24 } });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { total: { lastYear: number }; contributions: Day[] };
+    return { days: json.contributions, total: json.total.lastYear };
+  } catch {
     return null;
   }
+}
 
-  const sectionClass = isEmbedded
-    ? 'w-full p-4 md:p-6'
-    : 'w-full py-4 px-2 border-t border-separator pb-24 md:pb-8';
+/** Split days into Sunday-first weeks, padding the first week. */
+function toWeeks(days: Day[]) {
+  const weeks: (Day | null)[][] = [];
+  const firstDow = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
+  let week: (Day | null)[] = Array(firstDow).fill(null);
+  for (const d of days) {
+    week.push(d);
+    if (week.length === 7) {
+      weeks.push(week);
+      week = [];
+    }
+  }
+  if (week.length) weeks.push(week);
+  return weeks;
+}
+
+/** A month label sits on the first week that contains the 1st of that month. */
+function monthLabels(weeks: (Day | null)[][]) {
+  return weeks.map((w, i) => {
+    const first = w.find((d) => d && d.date.endsWith("-01"));
+    if (!first || i === 0) return null;
+    return monthFmt.format(new Date(`${first.date}T00:00:00Z`));
+  });
+}
+
+export default async function GitHubContributions({ username }: { username: string }) {
+  const data = await getContributions(username);
+  if (!data || data.days.length === 0) {
+    return <p className="text-muted-foreground">Couldn&apos;t load contributions right now.</p>;
+  }
+
+  const weeks = toWeeks(data.days);
+  const labels = monthLabels(weeks);
 
   return (
-    <section className={sectionClass}>
-      {!isEmbedded && (
-        <h2 className="text-sm font-bold mb-2 text-foreground">GitHub</h2>
-      )}
-
-      <div className="w-full overflow-x-auto">
-        <div className="min-w-full rounded-lg border border-separator bg-background p-4 min-h-[150px]">
-          {isLoading && <LoadingState />}
-          {error && <ErrorState />}
-          {!isLoading && !error && svgContent && (
-            <ContributionGraph svgContent={svgContent} />
-          )}
+    <figure>
+      <div className="no-scrollbar overflow-x-auto">
+        <div className="inline-grid grid-cols-[max-content_auto] gap-x-2 text-muted-foreground">
+          <span />
+          <div className="flex gap-[3px]" aria-hidden>
+            {labels.map((l, i) => (
+              <span key={i} className="w-2.5 overflow-visible whitespace-nowrap">{l}</span>
+            ))}
+          </div>
+          <div className="grid grid-rows-7 gap-[3px] text-[10px] leading-[10px]" aria-hidden>
+            {["", "Mon", "", "Wed", "", "Fri", ""].map((d, i) => (
+              <span key={i}>{d}</span>
+            ))}
+          </div>
+          <div className="flex gap-[3px]" role="img" aria-label={`${data.total} contributions in the last year`}>
+            {weeks.map((w, i) => (
+              <div key={i} className="grid grid-rows-7 gap-[3px]">
+                {Array.from({ length: 7 }).map((_, j) => {
+                  const d = w[j];
+                  return d ? (
+                    <span
+                      key={j}
+                      title={`${d.count} on ${dayFmt.format(new Date(`${d.date}T00:00:00Z`))}`}
+                      className="size-2.5 rounded-[2px]"
+                      style={{ background: LEVEL_BG[d.level] }}
+                    />
+                  ) : (
+                    <span key={j} className="size-2.5" />
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-
-      <div className="mt-4 flex justify-start">
-        <Link
-          href={`https://github.com/${username}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-        >
-          View on GitHub
-          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden />
-        </Link>
-      </div>
-    </section>
+      <figcaption className="mt-5 text-muted-foreground">
+        {data.total} contributions in the last year.
+      </figcaption>
+    </figure>
   );
 }
