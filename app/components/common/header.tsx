@@ -3,7 +3,7 @@
 import React from 'react';
 import { Menu, Search } from 'lucide-react';
 import { ModeToggle } from '@/components/mode-toggle';
-import { Input } from '@/app/components/ui/input';
+import { Input } from '@/components/ui/input';
 
 interface HeaderProps {
     onMenuClick: () => void;

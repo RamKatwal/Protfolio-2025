@@ -4,7 +4,7 @@ import Casestudysection from "@/app/components/Reusable/casestudysection";
 import ProjectsMarquee from "@/app/components/common/ProjectsMarquee";
 import PersonalProjects from "@/app/components/common/PersonalProjects";
 import ScrollReveal from "@/app/components/common/ScrollReveal";
-import { LinkPreview } from "@/app/components/ui/link-preview";
+import { LinkPreview } from "@/components/ui/link-preview";
 import Image from "next/image";
 
 export default function Home() {
@@ -29,7 +29,7 @@ export default function Home() {
                   </div>
 
                   {/* Text Content */}
-                  <div className="flex-1 line-height-1">
+                  <div className="flex-1">
                     <p className="text-xs text-foreground">
                       Hi I&apos;m {" "}
                       <LinkPreview href="https://www.instagram.com/design.alex11/">Ram Katwal</LinkPreview>

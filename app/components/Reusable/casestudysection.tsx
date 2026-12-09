@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { CaseStudyData } from '@/types';
 import caseStudies from '@/data/caseStudies.json';
-import { Badge } from '@/app/components/ui/badge';
+import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -94,7 +94,7 @@ const CaseStudyItem: React.FC<CaseStudyItemProps> = ({ study }) => {
         )}
 
         {/* Content */}
-        <div className="flex-1 min-w- 0">
+        <div className="flex-1 min-w-0">
           {/* Title and Description Container */}
           <div
             className="cursor-pointer"
@@ -135,7 +135,7 @@ const CaseStudyItem: React.FC<CaseStudyItemProps> = ({ study }) => {
 const Casestudysection: React.FC = () => {
   return (
     <section className="w-full py-4 px-2 border-t border-border relative">
-      <h2 className="font-bold text-h1 mb-2">Case Studies</h2>
+      <h2 className="font-bold mb-2">Case Studies</h2>
 
       <div>
         {caseStudiesData.map((study) => (

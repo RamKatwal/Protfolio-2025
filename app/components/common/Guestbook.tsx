@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { BookOpen, X, User, Send } from 'lucide-react';
-import { Button } from '@/app/components/ui/button';
-import { Input } from '@/app/components/ui/input';
-import { Textarea } from '@/app/components/ui/textarea';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import Image from 'next/image';
 import ScrollReveal from './ScrollReveal';
 import { supabase } from '@/lib/supabase';
@@ -60,6 +60,11 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
 
   // Load messages from Supabase on mount
   useEffect(() => {
+    if (!supabase) {
+      setIsLoading(false);
+      return;
+    }
+    const client = supabase;
     const fetchMessages = async () => {
       try {
         setIsLoading(true);
@@ -67,7 +72,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
 
         // Fetch messages from Supabase, ordered by created_at descending
         // Adjust table name if your table is named differently (e.g., 'messages', 'guestbook_messages')
-        const { data, error: fetchError } = await supabase
+        const { data, error: fetchError } = await client
           .from('guestbook')
           .select('*')
           .order('created_at', { ascending: false });
@@ -95,7 +100,9 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
   // Set up real-time subscription for new messages
   useEffect(() => {
     // Subscribe to INSERT events on the guestbook table
-    const channel = supabase
+    if (!supabase) return;
+    const client = supabase;
+    const channel = client
       .channel('guestbook-changes')
       .on(
         'postgres_changes',
@@ -129,7 +136,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
 
     // Cleanup subscription on unmount
     return () => {
-      supabase.removeChannel(channel);
+      client.removeChannel(channel);
     };
   }, []);
 
@@ -186,7 +193,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!name.trim() || !message.trim()) {
+    if (!supabase || !name.trim() || !message.trim()) {
       return;
     }
 
@@ -260,6 +267,14 @@ const Guestbook: React.FC<GuestbookProps> = ({ isMobileOverlay = false, isEmbedd
       return `${days}d ago`;
     }
   };
+
+  if (!supabase) {
+    return (
+      <div className="w-full py-10 text-center text-xs text-muted-foreground">
+        Guestbook is offline.
+      </div>
+    );
+  }
 
   // For mobile overlay, always show content, skip the closed state
   if (!isOpen && !isMobileOverlay && !isEmbedded) {

@@ -9,7 +9,7 @@ import {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
-} from "@/app/components/ui/tooltip"
+} from "@/components/ui/tooltip"
 import { Kbd } from "@/components/ui/kbd"
 
 export function ModeToggle() {

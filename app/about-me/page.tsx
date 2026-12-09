@@ -1,6 +1,5 @@
-import { LinkPreview } from "@/app/components/ui/link-preview";
-import { FaLinkedin, FaXTwitter } from "react-icons/fa6";
-import { Mail, FileText } from "lucide-react";
+import { LinkPreview } from "@/components/ui/link-preview";
+import { Mail, FileText, Linkedin, Twitter } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -34,7 +33,7 @@ export default function AboutPage() {
         {/* Item 1 - Image */}
         <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
           <Image
-            src="/aboutusimages/WhatsApp%20Image%202026-01-11%20at%207.44.25%20PM.jpeg"
+            src="/about/photo-01.jpg"
             alt="Gallery Image 1"
             width={500}
             height={500}
@@ -45,7 +44,7 @@ export default function AboutPage() {
         {/* Item 2 - Video */}
         <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
           <video
-            src="/aboutusimages/WhatsApp%20Video%202026-01-11%20at%207.46.06%20PM.mp4"
+            src="/about/video-01.mp4"
             className="w-full h-auto object-cover hover:scale-105 transition-transform duration-500"
             autoPlay
             loop
@@ -57,7 +56,7 @@ export default function AboutPage() {
         {/* Item 3 - Image */}
         <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
           <Image
-            src="/aboutusimages/WhatsApp%20Image%202026-01-11%20at%207.47.25%20PM.jpeg"
+            src="/about/photo-03.jpg"
             alt="Gallery Image 2"
             width={500}
             height={500}
@@ -68,7 +67,7 @@ export default function AboutPage() {
         {/* Item 4 - Image */}
         <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
           <Image
-            src="/aboutusimages/WhatsApp%20Image%202026-01-11%20at%207.51.41%20PM.jpeg"
+            src="/about/photo-04.jpg"
             alt="Gallery Image 3"
             width={500}
             height={500}
@@ -79,7 +78,7 @@ export default function AboutPage() {
         {/* Item 5 - New Image 1 */}
         <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
           <Image
-            src="/aboutusimages/WhatsApp%20Image%202026-01-11%20at%207.45.04%20PM.jpeg"
+            src="/about/photo-02.jpg"
             alt="Gallery Image 4"
             width={500}
             height={500}
@@ -90,7 +89,7 @@ export default function AboutPage() {
         {/* Item 6 - New Image 2 */}
         {/* <div className="relative rounded-2xl overflow-hidden border border-border break-inside-avoid">
           <Image
-            src="/aboutusimages/WhatsApp%20Image%202026-01-11%20at%207.57.56%20PM.jpeg"
+            src="/about/photo-05.jpg"
             alt="Gallery Image 5"
             width={500}
             height={500}
@@ -110,7 +109,7 @@ export default function AboutPage() {
             className="text-muted-foreground hover:text-foreground transition-colors"
             aria-label="LinkedIn"
           >
-            <FaLinkedin size={18} />
+            <Linkedin size={18} />
           </Link>
           <Link
             href="https://twitter.com"
@@ -119,7 +118,7 @@ export default function AboutPage() {
             className="text-muted-foreground hover:text-foreground transition-colors"
             aria-label="Twitter"
           >
-            <FaXTwitter size={18} />
+            <Twitter size={18} />
           </Link>
           <Link
             href="mailto:your.email@example.com"
