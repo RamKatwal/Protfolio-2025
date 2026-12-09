@@ -1,7 +1,4 @@
 import { Container } from "@/components/site/Container";
-import { LinkPreview } from "@/components/ui/link-preview";
-import { Mail, FileText, Linkedin, Twitter } from "lucide-react";
-import Link from "next/link";
 import Image from "next/image";
 
 export default function AboutPage() {
@@ -21,7 +18,7 @@ export default function AboutPage() {
       {/* Main Heading */}
       <div className="flex flex-col gap-2">
         <h1 className="text-xl font-medium text-foreground leading-relaxed">
-          Hey, I&apos;m <LinkPreview href="https://www.instagram.com/design.alex11/">Ram</LinkPreview>, a designer based in Nepal.
+          Hey, I&apos;m Ram, a designer based in Nepal.
         </h1>
 
         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -35,7 +32,7 @@ export default function AboutPage() {
         <div className="relative rounded-2xl overflow-hidden border border-separator break-inside-avoid">
           <Image
             src="/about/photo-01.jpg"
-            alt="Gallery Image 1"
+            alt="TODO(ram): describe photo 1"
             width={500}
             height={500}
             className="w-full h-auto object-cover hover:scale-105 transition-transform duration-500"
@@ -58,7 +55,7 @@ export default function AboutPage() {
         <div className="relative rounded-2xl overflow-hidden border border-separator break-inside-avoid">
           <Image
             src="/about/photo-03.jpg"
-            alt="Gallery Image 2"
+            alt="TODO(ram): describe photo 2"
             width={500}
             height={500}
             className="w-full h-auto object-cover hover:scale-105 transition-transform duration-500"
@@ -69,7 +66,7 @@ export default function AboutPage() {
         <div className="relative rounded-2xl overflow-hidden border border-separator break-inside-avoid">
           <Image
             src="/about/photo-04.jpg"
-            alt="Gallery Image 3"
+            alt="TODO(ram): describe photo 3"
             width={500}
             height={500}
             className="w-full h-auto object-cover hover:scale-105 transition-transform duration-500"
@@ -80,7 +77,7 @@ export default function AboutPage() {
         <div className="relative rounded-2xl overflow-hidden border border-separator break-inside-avoid">
           <Image
             src="/about/photo-02.jpg"
-            alt="Gallery Image 4"
+            alt="TODO(ram): describe photo 4"
             width={500}
             height={500}
             className="w-full h-auto object-cover hover:scale-105 transition-transform duration-500"
@@ -91,53 +88,12 @@ export default function AboutPage() {
         {/* <div className="relative rounded-2xl overflow-hidden border border-separator break-inside-avoid">
           <Image
             src="/about/photo-05.jpg"
-            alt="Gallery Image 5"
+            alt="TODO(ram): describe photo 5"
             width={500}
             height={500}
             className="w-full h-auto object-cover hover:scale-105 transition-transform duration-500"
           />
         </div> */}
-      </div>
-
-      {/* Social Links */}
-      <div className="flex flex-col gap-3 pt-4 border-t border-separator w-full mt-4">
-        <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Connect</h2>
-        <div className="flex gap-6">
-          <Link
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={18} />
-          </Link>
-          <Link
-            href="https://twitter.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-            aria-label="Twitter"
-          >
-            <Twitter size={18} />
-          </Link>
-          <Link
-            href="mailto:your.email@example.com"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-            aria-label="Email"
-          >
-            <Mail size={18} />
-          </Link>
-          <Link
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-            aria-label="Resume"
-          >
-            <FileText size={18} />
-          </Link>
-        </div>
       </div>
     </Container>
   );

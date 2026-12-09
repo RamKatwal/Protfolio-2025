@@ -1,9 +1,58 @@
 [
-  { "title": "AMS", "description": "Send bulk invoices to residents in societies", "url": "https://play.google.com/store/apps/details?id=com.aitchomes.aitc&pcampaignid=web_share", "logo": "/images/aitchomeslogo.png", "platform": "Android", "year": null },
-  { "title": "ASUH MIS", "description": "Management Information System for GCS", "url": null, "logo": "/images/GCSlogo.png", "platform": "Web", "year": null },
-  { "title": "Annapurna Arts", "description": "A curated Notion database of essential design resources for UI/UX designers", "url": "https://annapurnaart.com/", "logo": "/images/annapurnaartlogo.png", "platform": "Web", "year": null },
-  { "title": "Postaam", "description": "Design and development platform", "url": "https://play.google.com/store/apps/details?id=com.upliftsolutions.postaam&hl=en", "logo": "/images/postaam.png", "platform": "Android", "year": null },
-  { "title": "AitcHomes Guard", "description": "Technology platform", "url": "https://play.google.com/store/apps/details?id=com.aitc_homes_guard.aitc&hl=en", "logo": "/images/aitchomesguard.png", "platform": "Android", "year": null },
-  { "title": "Huskey App", "description": "Technology platform", "url": null, "logo": "/images/huskey-logo.png", "platform": null, "year": null },
-  { "title": "Coinflick", "description": "Technology platform", "url": null, "logo": "/images/coinflick.png", "platform": null, "year": null }
+  {
+    "title": "AMS",
+    "description": "Send bulk invoices to residents in societies",
+    "url": "https://play.google.com/store/apps/details?id=com.aitchomes.aitc&pcampaignid=web_share",
+    "logo": "/images/aitchomeslogo.png",
+    "platform": "Android",
+    "year": null
+  },
+  {
+    "title": "ASUH MIS",
+    "description": "Management Information System for GCS",
+    "url": null,
+    "logo": "/images/asuh-mis-logo.png",
+    "platform": "Web",
+    "year": null
+  },
+  {
+    "title": "Annapurna Arts",
+    "description": "TODO(ram): Website for Annapurna Arts — what you did.",
+    "url": "https://annapurnaart.com/",
+    "logo": "/images/annapurnaartlogo.png",
+    "platform": "Web",
+    "year": null
+  },
+  {
+    "title": "Postaam",
+    "description": "TODO(ram): One line on what Postaam is and what you did.",
+    "url": "https://play.google.com/store/apps/details?id=com.upliftsolutions.postaam&hl=en",
+    "logo": "/images/postaam.png",
+    "platform": "Android",
+    "year": null
+  },
+  {
+    "title": "AITC Homes Guard",
+    "description": "TODO(ram): One line on what AITC Homes Guard is and what you did.",
+    "url": "https://play.google.com/store/apps/details?id=com.aitc_homes_guard.aitc&hl=en",
+    "logo": "/images/aitchomesguard.png",
+    "platform": "Android",
+    "year": null
+  },
+  {
+    "title": "Huskey App",
+    "description": "TODO(ram): One line on what Huskey App is and what you did.",
+    "url": null,
+    "logo": "/images/huskey-logo.png",
+    "platform": null,
+    "year": null
+  },
+  {
+    "title": "Coinflick",
+    "description": "TODO(ram): One line on what Coinflick is and what you did.",
+    "url": null,
+    "logo": "/images/coinflick.png",
+    "platform": null,
+    "year": null
+  }
 ]
