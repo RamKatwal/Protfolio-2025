@@ -33,7 +33,7 @@ function parseBlocks(src: string): ReactNode[] {
       while (i < lines.length && !lines[i].trim().startsWith("```")) code.push(lines[i++]);
       i++;
       out.push(
-        <pre key={key++} className="no-scrollbar overflow-x-auto bg-muted p-4 text-foreground">
+        <pre key={key++} className="no-scrollbar overflow-x-auto bg-muted px-3 py-4 text-foreground">
           <code>{code.join("\n")}</code>
         </pre>,
       );

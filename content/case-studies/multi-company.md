@@ -27,13 +27,13 @@ A clear order: **Account → Plan & Pay → Company.** One choice at payment, th
 
 ```
 Create account → Verify email → Plan & Pay
-                                    │
-           ┌──── no add-on ─────────┴───── Multi-Company ────┐
-           ▼                                                 ▼
-     Company setup                              Admin Console
-           │                                    (add companies)
-           ▼                                                 │
-     Company portal  ◄──────────── open company ─────────────┘
+                                  │
+      ┌──── no add-on ────────────┴─── Multi-Company ──┐
+      ▼                                                ▼
+Company setup                                Admin Console
+      │                                    (add companies)
+      ▼                                                │
+Company portal  ◄────────── open company ──────────────┘
 ```
 
 ![Plan & Pay with the Multi-Company add-on](/case-studies/multi-company/plan-pay.png)
