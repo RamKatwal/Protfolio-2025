@@ -12,6 +12,18 @@
     ]
   },
   {
+    "title": "Multi-Branch & Stock Transfer",
+    "description": "Running many branches in one company and moving stock between them",
+    "logo": "/images/ramlogo.png",
+    "href": "/case-studies/multi-branch",
+    "links": [
+      {
+        "label": "Case study",
+        "url": "/case-studies/multi-branch"
+      }
+    ]
+  },
+  {
     "title": "AMS Billing Feature",
     "description": "Send bulk invoices to residents in societies",
     "logo": "/images/aitchomeslogo.png",
