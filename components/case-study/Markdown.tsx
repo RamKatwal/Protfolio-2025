@@ -62,7 +62,7 @@ function parseBlocks(src: string): ReactNode[] {
       if (!publicFileExists(src)) continue;
       out.push(
         <figure key={key++} className="mt-10">
-          <a href={src} target="_blank" rel="noopener noreferrer" className="block">
+          <a href={src} target="_blank" rel="noopener noreferrer" className="block after:hidden">
             <Image src={src} alt={alt} width={1600} height={975} sizes="(min-width: 1024px) 65ch, 90vw" className="h-auto w-full rounded-sm border border-separator" />
             <span className="sr-only">Open full size (opens in new tab)</span>
           </a>

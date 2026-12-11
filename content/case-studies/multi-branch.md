@@ -36,7 +36,7 @@ Buy branches → Add branches → Switch branch
 Pending from branches  ◄───────────────────────────┘
 4. Receive return
 
-Reports: filter by branch → expand a product → see its documents
+Reports: filter by branch → open a product → its documents
 ```
 
 ![Stock transfers between Head Office and a branch](/case-studies/multi-branch/stock-transfer.jpg)

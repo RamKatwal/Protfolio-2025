@@ -89,7 +89,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-sm border border-separator px-3 py-1.5 text-foreground hover:bg-muted"
               >
-                Live preview <span aria-hidden>↗</span>
+                Live preview
                 <span className="sr-only">(opens in new tab)</span>
               </a>
               <span className="text-muted-foreground">Clickable prototype with mock data</span>
@@ -100,7 +100,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
       {meta.cover && publicFileExists(meta.cover) && (
         <figure className="mx-auto mt-20 max-w-5xl overflow-hidden rounded-sm border border-separator">
-          <a href={meta.cover} target="_blank" rel="noopener noreferrer">
+          <a href={meta.cover} target="_blank" rel="noopener noreferrer" className="block after:hidden">
             <Image
               src={meta.cover}
               alt={`${meta.title}: main screen`}
