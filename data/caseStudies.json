@@ -1,5 +1,17 @@
 [
   {
+    "title": "Multi-Company & New Onboarding",
+    "description": "Letting one owner run many companies from one ERP account",
+    "logo": "/images/ramlogo.png",
+    "href": "/case-studies/multi-company",
+    "links": [
+      {
+        "label": "Case study",
+        "url": "/case-studies/multi-company"
+      }
+    ]
+  },
+  {
     "title": "AMS Billing Feature",
     "description": "Send bulk invoices to residents in societies",
     "logo": "/images/aitchomeslogo.png",

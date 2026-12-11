@@ -1,0 +1,114 @@
+import type { ReactNode } from "react";
+import Image from "next/image";
+import { publicFileExists } from "@/lib/case-studies";
+
+/**
+ * A small Markdown renderer for case studies: ## headings, paragraphs,
+ * - and 1. lists, ``` code blocks, ![images](/path) and inline
+ * **bold**, *italic*, `code` and [links](url). Images render only
+ * once the file exists in /public.
+ */
+export function Markdown({ source }: { source: string }) {
+  return <>{parseBlocks(source)}</>;
+}
+
+function parseBlocks(src: string): ReactNode[] {
+  const lines = src.replace(/\r\n/g, "\n").split("\n");
+  const out: ReactNode[] = [];
+  let i = 0;
+  let key = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const t = line.trim();
+
+    if (!t) {
+      i++;
+      continue;
+    }
+
+    if (t.startsWith("```")) {
+      const code: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) code.push(lines[i++]);
+      i++;
+      out.push(
+        <pre key={key++} className="no-scrollbar overflow-x-auto bg-muted p-4 text-foreground">
+          <code>{code.join("\n")}</code>
+        </pre>,
+      );
+      continue;
+    }
+
+    const h = /^(#{2,4})\s+(.*)$/.exec(t);
+    if (h) {
+      const level = h[1].length;
+      const cls = "pt-5 text-foreground";
+      out.push(
+        level === 2 ? (
+          <h2 key={key++} className={cls}>{inline(h[2])}</h2>
+        ) : (
+          <h3 key={key++} className={cls}>{inline(h[2])}</h3>
+        ),
+      );
+      i++;
+      continue;
+    }
+
+    const img = /^!\[(.*?)\]\((.*?)\)$/.exec(t);
+    if (img) {
+      i++;
+      const [, alt, src] = img;
+      if (!publicFileExists(src)) continue;
+      out.push(
+        <figure key={key++}>
+          <Image src={src} alt={alt} width={1600} height={1000} sizes="(min-width: 1024px) 65ch, 90vw" className="h-auto w-full rounded-sm border border-separator" />
+          {alt && <figcaption className="mt-2">{alt}</figcaption>}
+        </figure>,
+      );
+      continue;
+    }
+
+    if (/^[-*]\s+/.test(t) || /^\d+\.\s+/.test(t)) {
+      const ordered = /^\d+\./.test(t);
+      const re = ordered ? /^\d+\.\s+/ : /^[-*]\s+/;
+      const items: string[] = [];
+      while (i < lines.length && re.test(lines[i].trim())) items.push(lines[i++].trim().replace(re, ""));
+      const lis = items.map((it, n) => <li key={n}>{inline(it)}</li>);
+      out.push(ordered ? <ol key={key++}>{lis}</ol> : <ul key={key++}>{lis}</ul>);
+      continue;
+    }
+
+    const para: string[] = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|```|!\[|[-*]\s|\d+\.\s)/.test(lines[i].trim())) {
+      para.push(lines[i++].trim());
+    }
+    out.push(<p key={key++} className="text-pretty">{inline(para.join(" "))}</p>);
+  }
+  return out;
+}
+
+function inline(text: string): ReactNode[] {
+  const re = /(\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[(.+?)\]\((.+?)\))/g;
+  const out: ReactNode[] = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let k = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m[2]) out.push(<strong key={k++}>{m[2]}</strong>);
+    else if (m[3]) out.push(<em key={k++}>{m[3]}</em>);
+    else if (m[4]) out.push(<code key={k++} className="text-foreground">{m[4]}</code>);
+    else if (m[5]) {
+      const external = /^https?:/.test(m[6]);
+      out.push(
+        <a key={k++} href={m[6]} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+          {m[5]}
+        </a>,
+      );
+    }
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}

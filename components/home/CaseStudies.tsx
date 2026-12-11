@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import caseStudies from "@/data/caseStudies.json";
 import { ExternalLink } from "@/components/site/ExternalLink";
 import { formatList } from "@/lib/format";
@@ -28,7 +29,11 @@ export function CaseStudies() {
             )}
           </figure>
           <h3 className="mt-5">
-            <ExternalLink href={cs.href}>{cs.title}</ExternalLink>
+            {cs.href.startsWith("/") ? (
+              <Link href={cs.href}>{cs.title}</Link>
+            ) : (
+              <ExternalLink href={cs.href}>{cs.title}</ExternalLink>
+            )}
           </h3>
           <p className="text-pretty text-muted-foreground">{cs.description}</p>
           {cs.links.length > 1 && (
