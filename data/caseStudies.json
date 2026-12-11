@@ -9,7 +9,8 @@
         "label": "Case study",
         "url": "/case-studies/multi-company"
       }
-    ]
+    ],
+    "year": 2026
   },
   {
     "title": "Multi-Branch & Stock Transfer",
@@ -21,7 +22,8 @@
         "label": "Case study",
         "url": "/case-studies/multi-branch"
       }
-    ]
+    ],
+    "year": 2026
   },
   {
     "title": "AMS Billing Feature",

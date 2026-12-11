@@ -2,55 +2,55 @@ import Image from "next/image";
 import Link from "next/link";
 import caseStudies from "@/data/caseStudies.json";
 import { ExternalLink } from "@/components/site/ExternalLink";
-import { formatList } from "@/lib/format";
-import { done } from "@/lib/todo";
 
 type CaseStudy = {
   title: string;
   description: string;
   logo: string;
-  image?: string;
   href: string;
+  year?: number | string;
   links: { label: string; url: string }[];
-  tools?: string[];
 };
 
+/** Compact list: one row per case study, so the section stays scannable as it grows. */
 export function CaseStudies() {
   const items = caseStudies as CaseStudy[];
   return (
-    <ul className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2">
-      {items.map((cs) => (
-        <li key={cs.title}>
-          <figure className="relative grid aspect-video place-content-center overflow-hidden bg-grid">
-            {cs.image ? (
-              <Image src={cs.image} alt="" fill sizes="(min-width: 640px) 32ch, 90vw" className="object-cover" />
-            ) : (
-              <Image src={cs.logo} alt="" width={40} height={40} sizes="40px" className="h-10 w-auto" />
-            )}
-          </figure>
-          <h3 className="mt-5">
-            {cs.href.startsWith("/") ? (
-              <Link href={cs.href}>{cs.title}</Link>
-            ) : (
-              <ExternalLink href={cs.href}>{cs.title}</ExternalLink>
-            )}
-          </h3>
-          <p className="text-pretty text-muted-foreground">{cs.description}</p>
-          {cs.links.length > 1 && (
-            <p className="text-muted-foreground">
-              {cs.links.slice(1).map((l, i) => (
-                <span key={l.url}>
-                  {i > 0 && ", "}
-                  <ExternalLink href={l.url} className="hover:text-foreground">{l.label}</ExternalLink>
-                </span>
-              ))}
-            </p>
-          )}
-          {done(cs.tools).length > 0 && (
-            <p className="text-muted-foreground">Made with {formatList(done(cs.tools))}.</p>
-          )}
-        </li>
-      ))}
+    <ul className="border-t border-separator">
+      {items.map((cs) => {
+        const internal = cs.href.startsWith("/");
+        const extra = cs.links.slice(1);
+        return (
+          <li
+            key={cs.title}
+            className="grid grid-cols-[1rem_1fr_max-content] items-start gap-x-3 border-b border-separator py-4"
+          >
+            <Image src={cs.logo} alt="" width={16} height={16} sizes="16px" className="mt-0.5 size-4 object-contain" />
+            <div className="min-w-0">
+              <p>
+                {internal ? (
+                  <Link href={cs.href} className="hover:underline hover:underline-offset-2">{cs.title}</Link>
+                ) : (
+                  <ExternalLink href={cs.href} className="hover:underline hover:underline-offset-2">{cs.title}</ExternalLink>
+                )}
+              </p>
+              <p className="text-pretty text-muted-foreground">
+                {cs.description}
+                {extra.map((l) => (
+                  <span key={l.url}>
+                    {" · "}
+                    <ExternalLink href={l.url} className="hover:text-foreground">{l.label}</ExternalLink>
+                  </span>
+                ))}
+              </p>
+            </div>
+            <span className="text-muted-foreground">
+              {cs.year ?? ""}
+              <span aria-hidden className="ml-2">{internal ? "→" : "↗"}</span>
+            </span>
+          </li>
+        );
+      })}
     </ul>
   );
 }
