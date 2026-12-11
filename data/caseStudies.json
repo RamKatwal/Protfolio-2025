@@ -8,6 +8,10 @@
       {
         "label": "Case study",
         "url": "/case-studies/multi-company"
+      },
+      {
+        "label": "Live preview",
+        "url": "https://multibranch-kohl.vercel.app/admin"
       }
     ],
     "year": 2026
@@ -21,6 +25,10 @@
       {
         "label": "Case study",
         "url": "/case-studies/multi-branch"
+      },
+      {
+        "label": "Live preview",
+        "url": "https://multibranch-kohl.vercel.app/admin"
       }
     ],
     "year": 2026

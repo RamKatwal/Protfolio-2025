@@ -5,7 +5,8 @@ product: Providhy ERP
 role: Product Designer, also built the UI
 year: 2026
 tools: Figma, Next.js, Jira
-cover: /case-studies/multi-branch/cover.png
+cover: /case-studies/multi-branch/branches.jpg
+preview: https://multibranch-kohl.vercel.app/admin
 ---
 
 ## Overview
@@ -38,7 +39,7 @@ Pending from branches  ◄──────────────────
 Reports: filter by branch → expand a product → see its documents
 ```
 
-![Branch Management in the Admin Console](/case-studies/multi-branch/branches.png)
+![Stock transfers between Head Office and a branch](/case-studies/multi-branch/stock-transfer.jpg)
 
 ## Key decisions
 

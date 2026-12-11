@@ -5,7 +5,8 @@ product: Providhy ERP
 role: Product Designer, also built the UI
 year: 2026
 tools: Figma, Next.js
-cover: /case-studies/multi-company/cover.png
+cover: /case-studies/multi-company/admin-console.jpg
+preview: https://multibranch-kohl.vercel.app/admin
 ---
 
 ## Overview
@@ -46,8 +47,6 @@ Create account → Verify email → Plan & Pay
 5. **Smart login.** The same login form. A head company opens the Admin Console, everyone else opens their portal.
 6. **Upgrade any time.** A single-company owner can turn on Multi-Company later from Billing, with prorated pricing.
 
-![Admin Console with all companies](/case-studies/multi-company/admin-console.png)
-
 ## What I designed
 
 - **Signup:** account details, email OTP, and Plan & Pay states (trial, add-ons, processing, success, failed)
@@ -57,7 +56,7 @@ Create account → Verify email → Plan & Pay
 - **Upgrade flow:** Billing → add Multi-Company → eSewa → Admin Console ready
 - **Branches:** a branch list per company, an add-branch dialog, and limit states
 
-![Billing states](/case-studies/multi-company/billing.png)
+![Billing in the Admin Console, with the branch limit reached](/case-studies/multi-company/billing.jpg)
 
 ## Outcome
 

@@ -13,6 +13,7 @@ export type CaseStudyMeta = {
   year?: string | number;
   tools?: string;
   cover?: string;
+  preview?: string;
 };
 
 export function getCaseStudySlugs(): string[] {

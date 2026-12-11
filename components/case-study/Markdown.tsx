@@ -61,9 +61,12 @@ function parseBlocks(src: string): ReactNode[] {
       const [, alt, src] = img;
       if (!publicFileExists(src)) continue;
       out.push(
-        <figure key={key++}>
-          <Image src={src} alt={alt} width={1600} height={1000} sizes="(min-width: 1024px) 65ch, 90vw" className="h-auto w-full rounded-sm border border-separator" />
-          {alt && <figcaption className="mt-2">{alt}</figcaption>}
+        <figure key={key++} className="mt-10">
+          <a href={src} target="_blank" rel="noopener noreferrer" className="block">
+            <Image src={src} alt={alt} width={1600} height={975} sizes="(min-width: 1024px) 65ch, 90vw" className="h-auto w-full rounded-sm border border-separator" />
+            <span className="sr-only">Open full size (opens in new tab)</span>
+          </a>
+          {alt && <figcaption className="mt-2 text-pretty">{alt}</figcaption>}
         </figure>,
       );
       continue;
@@ -74,8 +77,20 @@ function parseBlocks(src: string): ReactNode[] {
       const re = ordered ? /^\d+\.\s+/ : /^[-*]\s+/;
       const items: string[] = [];
       while (i < lines.length && re.test(lines[i].trim())) items.push(lines[i++].trim().replace(re, ""));
-      const lis = items.map((it, n) => <li key={n}>{inline(it)}</li>);
-      out.push(ordered ? <ol key={key++}>{lis}</ol> : <ul key={key++}>{lis}</ul>);
+      if (ordered) {
+        out.push(
+          <ol key={key++} className="gap-4">
+            {items.map((it, n) => (
+              <li key={n} className="grid grid-cols-[2ch_1fr] gap-x-3 pl-0 before:content-none">
+                <span aria-hidden className="tabular-nums text-muted-foreground">{String(n + 1).padStart(2, "0")}</span>
+                <span>{inline(it)}</span>
+              </li>
+            ))}
+          </ol>,
+        );
+      } else {
+        out.push(<ul key={key++}>{items.map((it, n) => <li key={n}>{inline(it)}</li>)}</ul>);
+      }
       continue;
     }
 
