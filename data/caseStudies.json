@@ -1,5 +1,25 @@
 [
   {
+    "title": "Fonepay Quickbill",
+    "description": "A simple bill maker for small Fonepay merchants",
+    "logo": "/images/ramlogo.png",
+    "href": "/case-studies/fonepay-quickbill",
+    "links": [
+      {
+        "label": "Case study",
+        "url": "/case-studies/fonepay-quickbill"
+      },
+      {
+        "label": "Notion",
+        "url": "https://beneficial-ricotta-c8e.notion.site/Fonepay-Quickbill-3d01cc76320a8073afd1cf3bfa550797"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/RamKatwal/Fonepay-Bill"
+      }
+    ]
+  },
+  {
     "title": "Multi-Company & New Onboarding",
     "description": "Letting one owner run many companies from one ERP account",
     "logo": "/images/ramlogo.png",
