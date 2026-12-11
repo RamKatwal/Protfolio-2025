@@ -25,7 +25,7 @@ export function CaseStudies() {
             {cs.image ? (
               <Image src={cs.image} alt="" fill sizes="(min-width: 640px) 32ch, 90vw" className="object-cover" />
             ) : (
-              <Image src={cs.logo} alt="" width={40} height={40} sizes="40px" className="h-10 w-auto" />
+              <Image src={cs.logo} alt="" width={160} height={160} sizes="160px" className="h-16 w-auto max-w-[60%] object-contain" />
             )}
           </figure>
           <h3 className="mt-5">

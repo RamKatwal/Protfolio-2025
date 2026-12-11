@@ -5,12 +5,14 @@ product: Fonepay (mini app)
 role: Product Designer, also built the prototype
 year: 2026
 tools: Notion, Expo, React Native
-cover: /case-studies/fonepay-quickbill/cover.png
+cover: /case-studies/fonepay-quickbill/cover.jpg
 ---
 
 ## Overview
 
 Quickbill is a **mini app inside Fonepay** for small shops in Nepal: tea stalls, salons, bakeries, hardware stores. It does one thing: **Create bill → Get paid → Share**. I shaped the product, designed the flow and built a working prototype to test it.
+
+[View the prototype](https://fonepay-bill.vercel.app/dashboard)
 
 ## The problem
 
@@ -35,7 +37,7 @@ Add items → total calculates itself
         → saved to history automatically
 ```
 
-![Dashboard with sales summary and recent bills](/case-studies/fonepay-quickbill/dashboard.png)
+![Dashboard with sales summary and recent bills](/case-studies/fonepay-quickbill/dashboard.jpg)
 
 ## Key decisions
 
@@ -48,9 +50,9 @@ Add items → total calculates itself
 7. **Prepare bills in advance.** A home baker can make the bill from a WhatsApp order and just show the QR at pickup. Back-dating is allowed, future dates are not.
 8. **It's a receipt, not a tax invoice.** I kept the scope honest: no accounting, no VAT compliance.
 
-![New sale with line items and live totals](/case-studies/fonepay-quickbill/new-sale.png)
+![New sale with line items and live totals](/case-studies/fonepay-quickbill/new-sale.jpg)
 
-![Fonepay QR sheet with payment status](/case-studies/fonepay-quickbill/qr.png)
+![Fonepay QR sheet with payment status](/case-studies/fonepay-quickbill/qr.jpg)
 
 ## What I designed
 
@@ -62,7 +64,7 @@ Add items → total calculates itself
 - **History:** filter by payment mode and date, open any old bill and share it again
 - **Settings:** light / dark mode and a choice of font
 
-![Generated bill ready to share](/case-studies/fonepay-quickbill/bill.png)
+![Generated bill ready to share](/case-studies/fonepay-quickbill/bill.jpg)
 
 ## Reviewing my own work
 

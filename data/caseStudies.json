@@ -1,13 +1,39 @@
 [
   {
+    "title": "Fonepoints OMS",
+    "description": "Tracking reward orders to the door, with delivery proven by a voucher",
+    "logo": "/images/fonepoints-logo.png",
+    "image": "/case-studies/fonepoints-oms/cover.jpg",
+    "href": "/case-studies/fonepoints-oms",
+    "links": [
+      {
+        "label": "Case study",
+        "url": "/case-studies/fonepoints-oms"
+      },
+      {
+        "label": "Prototype",
+        "url": "https://fonepoints-oms.vercel.app/orders"
+      },
+      {
+        "label": "Notion",
+        "url": "https://beneficial-ricotta-c8e.notion.site/Fonepoints-OMS-3e91cc76320a80fa8f29f4c28864a43e"
+      }
+    ]
+  },
+  {
     "title": "Fonepay Quickbill",
     "description": "A simple bill maker for small Fonepay merchants",
-    "logo": "/images/ramlogo.png",
+    "logo": "/images/fonepay-logo.png",
+    "image": "/case-studies/fonepay-quickbill/cover.jpg",
     "href": "/case-studies/fonepay-quickbill",
     "links": [
       {
         "label": "Case study",
         "url": "/case-studies/fonepay-quickbill"
+      },
+      {
+        "label": "Prototype",
+        "url": "https://fonepay-bill.vercel.app/dashboard"
       },
       {
         "label": "Notion",
