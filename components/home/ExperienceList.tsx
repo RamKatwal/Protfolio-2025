@@ -9,7 +9,7 @@ type Job = {
   role: string;
   startDate: string;
   endDate: string | null;
-  logo: string;
+  logo: string | null;
   points: string[];
   tools?: string[];
 };
@@ -24,7 +24,11 @@ export function ExperienceList() {
           <summary className="grid cursor-pointer list-none grid-cols-[1fr_max-content_0.625rem] items-start gap-x-4 [&::-webkit-details-marker]:hidden">
             <span>
               <span className="flex items-center gap-2">
-                <Image src={job.logo} alt="" width={16} height={20} sizes="16px" className="h-5 w-4 object-contain grayscale" />
+                {job.logo ? (
+                  <Image src={job.logo} alt="" width={16} height={20} sizes="16px" className="h-5 w-4 object-contain grayscale" />
+                ) : (
+                  <span aria-hidden className="h-5 w-4" />
+                )}
                 {job.company}
               </span>
               <span className="flex items-center gap-2 text-muted-foreground">

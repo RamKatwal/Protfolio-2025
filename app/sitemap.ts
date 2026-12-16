@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about-me",
     "/guestbook",
     "/github",
+    "/case-studies",
     ...getCaseStudySlugs().map((s) => `/case-studies/${s}`),
   ].map((path) => ({
     url: `${SITE_URL}${path}`,

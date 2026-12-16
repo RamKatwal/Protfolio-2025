@@ -1,5 +1,18 @@
 [
   {
+    "company": "Providhy (F1 Soft Group)",
+    "role": "Senior Associate Engineer",
+    "startDate": "2026-06",
+    "endDate": null,
+    "logo": null,
+    "points": [
+      "TODO(ram): What you work on at Providhy."
+    ],
+    "tools": [
+      "TODO(ram): tools, e.g. Figma"
+    ]
+  },
+  {
     "company": "AITC",
     "role": "UI/UX Designer",
     "startDate": "2022-08",
