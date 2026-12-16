@@ -62,7 +62,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <div className="px-4 lg:px-20">
       <header className={`${ROW} mt-20`}>
         <p>
-          <Link href="/#case-studies" className="text-muted-foreground hover:text-foreground">
+          <Link href="/case-studies" className="text-muted-foreground hover:text-foreground">
             ← Case studies
           </Link>
         </p>
@@ -149,7 +149,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <span className="block text-pretty text-muted-foreground">{next.description}</span>
               </Link>
             )}
-            <Link href="/#case-studies" className="text-muted-foreground hover:text-foreground">
+            <Link href="/case-studies" className="text-muted-foreground hover:text-foreground">
               All case studies
             </Link>
           </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import caseStudies from "@/data/caseStudies.json";
 import { ExternalLink } from "@/components/site/ExternalLink";
 
-type CaseStudy = {
+export type CaseStudy = {
   title: string;
   description: string;
   logo: string;
@@ -13,11 +13,14 @@ type CaseStudy = {
 };
 
 /** Compact list: one row per case study, so the section stays scannable as it grows. */
-export function CaseStudies() {
-  const items = caseStudies as CaseStudy[];
+export function CaseStudies({
+  items = caseStudies as CaseStudy[],
+  limit,
+}: { items?: CaseStudy[]; limit?: number } = {}) {
+  const shown = limit ? items.slice(0, limit) : items;
   return (
     <ul className="border-t border-separator">
-      {items.map((cs) => {
+      {shown.map((cs) => {
         const internal = cs.href.startsWith("/");
         const extra = cs.links.slice(1);
         return (

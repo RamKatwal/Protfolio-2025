@@ -29,13 +29,9 @@ export default function Home() {
       <Section
         title="Case studies"
         id="case-studies"
-        cta={{
-          href: social("Dribbble"),
-          label: "View on Dribbble",
-          external: true,
-        }}
+        cta={{ href: "/case-studies", label: "View all case studies" }}
       >
-        <CaseStudies />
+        <CaseStudies limit={5} />
       </Section>
 
       <ProjectsCarousel title="Projects" id="projects" items={projects as ProjectItem[]} />
