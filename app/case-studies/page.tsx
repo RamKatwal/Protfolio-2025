@@ -14,10 +14,12 @@ const dribbble = site.socials.find((s) => s.label === "Dribbble")!.href;
 
 export default function CaseStudiesPage() {
   const items = caseStudies as CaseStudy[];
-  // Group by year, newest first; order within a year follows the JSON.
-  const years = [...new Set(items.map((c) => String(c.year ?? "Other")))].sort((a, b) =>
-    b.localeCompare(a),
-  );
+  // Group by year, newest first ("Other" = no year, always last); order within a year follows the JSON.
+  const years = [...new Set(items.map((c) => String(c.year ?? "Other")))].sort((a, b) => {
+    if (a === "Other") return 1;
+    if (b === "Other") return -1;
+    return Number(b) - Number(a);
+  });
 
   return (
     <>

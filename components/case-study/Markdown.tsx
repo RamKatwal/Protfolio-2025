@@ -72,6 +72,31 @@ function parseBlocks(src: string): ReactNode[] {
       continue;
     }
 
+    if (t.startsWith("|")) {
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        const r = lines[i++].trim();
+        if (/^\|[\s|:-]+\|$/.test(r)) continue; // separator row
+        rows.push(r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      }
+      const [head, ...body] = rows;
+      out.push(
+        <div key={key++} className="no-scrollbar overflow-x-auto">
+          <table className="w-full text-left">
+            <thead>
+              <tr>{head.map((c, n) => <th key={n} className="border-b border-separator py-2 pr-4 font-medium text-foreground">{inline(c)}</th>)}</tr>
+            </thead>
+            <tbody>
+              {body.map((r, n) => (
+                <tr key={n}>{r.map((c, m) => <td key={m} className="border-b border-separator py-2 pr-4 align-top">{inline(c)}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>,
+      );
+      continue;
+    }
+
     if (/^[-*]\s+/.test(t) || /^\d+\.\s+/.test(t)) {
       const ordered = /^\d+\./.test(t);
       const re = ordered ? /^\d+\.\s+/ : /^[-*]\s+/;
@@ -95,7 +120,7 @@ function parseBlocks(src: string): ReactNode[] {
     }
 
     const para: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|```|!\[|[-*]\s|\d+\.\s)/.test(lines[i].trim())) {
+    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|```|!\[|[-*]\s|\d+\.\s|\|)/.test(lines[i].trim())) {
       para.push(lines[i++].trim());
     }
     out.push(<p key={key++} className="text-pretty">{inline(para.join(" "))}</p>);
