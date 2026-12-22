@@ -1,20 +1,41 @@
 [
   {
+    "title": "Meat Management System",
+    "description": "Helping a meat shop see what is left, what was lost, and what it really earned",
+    "logo": "/images/ramlogo.png",
+    "href": "/case-studies/meat-management",
+    "links": [
+      {
+        "label": "Case study",
+        "url": "/case-studies/meat-management"
+      },
+      {
+        "label": "Live preview",
+        "url": "https://meat-management.vercel.app"
+      }
+    ],
+    "year": 2026
+  },
+  {
     "title": "Barcodes & Scan-to-Bill",
-    "description": "Printing labels and billing by scanning, even with just a phone",
+    "description": "Letting any shop bill by scanning, with the phone already in the cashier's pocket",
     "logo": "/images/ramlogo.png",
     "href": "/case-studies/barcode",
     "links": [
       {
         "label": "Case study",
         "url": "/case-studies/barcode"
+      },
+      {
+        "label": "Live preview",
+        "url": "https://providhy-2-0.vercel.app"
       }
     ],
     "year": 2026
   },
   {
     "title": "Multi-Company & New Onboarding",
-    "description": "Letting one owner run many companies from one ERP account",
+    "description": "One question at signup that lets an owner run one company or many",
     "logo": "/images/ramlogo.png",
     "href": "/case-studies/multi-company",
     "links": [
@@ -31,7 +52,7 @@
   },
   {
     "title": "Multi-Branch & Stock Transfer",
-    "description": "Running many branches in one company and moving stock between them",
+    "description": "Moving stock between branches so nothing gets lost on the way",
     "logo": "/images/ramlogo.png",
     "href": "/case-studies/multi-branch",
     "links": [
@@ -41,7 +62,7 @@
       },
       {
         "label": "Live preview",
-        "url": "https://multibranch-kohl.vercel.app/admin"
+        "url": "https://providhy-2-0.vercel.app/inventory/stock-transfer"
       }
     ],
     "year": 2026

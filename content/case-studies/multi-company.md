@@ -1,75 +1,95 @@
 ---
-title: Multi-Company & New Onboarding
-description: Letting one owner run many companies from one account.
+title: "Multi-Company & New Onboarding"
+description: One question at signup that lets an owner run one company or many.
 product: Providhy ERP
 role: Product Designer, also built the UI
 year: 2026
 tools: Figma, Next.js
-cover: /case-studies/multi-company/admin-console.jpg
+cover: /case-studies/multi-company/admin-console-light.jpg
 preview: https://multibranch-kohl.vercel.app/admin
+accent: "#18181b"
 ---
 
-## Overview
+## At a glance
 
-Providhy is an ERP for businesses in Nepal. Business groups wanted to run all their companies from one login. I redesigned signup and added a **Multi-Company** add-on, with an **Admin Console** where a group owner manages every company in one place.
+| | In short |
+|---|---|
+| **Problem** | One account meant one company, so business groups signed up again and again |
+| **What I made** | A new signup, an Admin Console, and billing for groups |
+| **Main idea** | Ask "one company or many?" at the moment the owner pays |
+| **Status** | Clickable prototype with demo data, about 50 Figma screens |
 
 ## The problem
 
-- Signup asked people to **pick a package before they had an account**, so the order felt wrong.
-- **One account meant one company.** Groups had to sign up again for each company.
-- Group owners had **no single place** to see, add, or pay for all their companies.
+Some owners run a trading firm, a shop and a logistics company. In Providhy, each needed its own account. For them:
 
-## The goal
+- Signup asked for a **package before they had an account.**
+- Every company meant **signing up again.**
+- There was **no single place** to see, add or pay for everything.
 
-A clear order: **Account → Plan & Pay → Company.** One choice at payment, the Multi-Company add-on, decides where the user goes next.
+## The flow
 
-## The new flow
+![One choice at payment leads to two clear paths](/case-studies/multi-company/two-paths.png)
 
-```
-Create account → Verify email → Plan & Pay
-                                  │
-      ┌──── no add-on ────────────┴─── Multi-Company ──┐
-      ▼                                                ▼
-Company setup                                Admin Console
-      │                                    (add companies)
-      ▼                                                │
-Company portal  ◄────────── open company ──────────────┘
-```
+## Decision 1: Pay before setting up a company
 
-![Plan & Pay with the Multi-Company add-on](/case-studies/multi-company/plan-pay.png)
+**Problem.** The old order asked people to choose a package before they knew where they were.
 
-## Key decisions
+**Choice.** Account first, then plan and payment, then company. What the owner buys decides the next screen. The summary updates as they choose, with VAT included, so the total is never a surprise.
 
-1. **Pay before company setup.** What the user buys decides the next step: one company form, or the Admin Console.
-2. **An add-on, not a new plan.** A toggle and a "No. of companies" stepper. The order summary updates live with VAT.
-3. **Groups skip setup.** Multi-Company buyers go straight to the Admin Console and add companies there.
-4. **Limits you can see.** Users add only as many companies as they paid for. A clear "limit reached" state offers to buy more.
-5. **Smart login.** The same login form. A head company opens the Admin Console, everyone else opens their portal.
-6. **Upgrade any time.** A single-company owner can turn on Multi-Company later from Billing, with prorated pricing.
+**Cost.** Asking for payment early can put people off. A 14-day free trial with no card is the default choice.
 
-## What I designed
+![The total updates with every choice, VAT included](/case-studies/multi-company/plan-pay.jpg)
 
-- **Signup:** account details, email OTP, and Plan & Pay states (trial, add-ons, processing, success, failed)
-- **Company setup:** one form with validation, empty, and error states, plus "Skip for now"
-- **Admin Console:** companies in grid and list views, add/edit company, user management
-- **Billing:** active, expiring, grace period, expired, and limit-reached states, plus an invoice drawer
-- **Upgrade flow:** Billing → add Multi-Company → eSewa → Admin Console ready
-- **Branches:** a branch list per company, an add-branch dialog, and limit states
+## Decision 2: An add-on, not another plan
 
-![Billing in the Admin Console, with the branch limit reached](/case-studies/multi-company/billing.jpg)
+**Problem.** A separate "Group plan" would make everyone compare one more column, including owners with a single shop.
 
-## Outcome
+**Choice.** Multi-Company is something you add to a normal plan. People with one company can ignore it, and can turn it on later from Billing.
 
-- **About 50 Figma screens**, plus a **clickable prototype in code** that runs the whole flow on mock data
-- Design and code stay in sync, and **code is the source of truth**
-- Signup went from one path for everyone to **two clear paths: single owner and group owner**
+## Decision 3: Groups skip the company form
+
+**Problem.** A group owner with five companies should not fill in a form designed for one.
+
+**Choice.** They go straight to the **Admin Console** and add companies there. Each card shows its plan, status, users and branches, and one clear next step.
+
+![Each company card shows its status and one next step](/case-studies/multi-company/admin-console-light.jpg)
+
+## Decision 4: Show limits before people hit them
+
+**Problem.** Finding out you cannot add a company after filling in the form is a bad surprise.
+
+**Choice.** The limit is always visible. When it is reached, the same place offers to buy more.
+
+## The states nobody sees in a demo
+
+Billing is mostly about what happens when things go wrong.
+
+| State | What the owner needs |
+|---|---|
+| Trial | How many days are left |
+| Expiring | A reminder while there is still time |
+| Grace period | Keep working, but know the date |
+| Expired | What is locked, and how to continue |
+| Limit reached | Buy more, right here |
+| Payment failed | Try again without starting over |
+
+## What I know, believe and still need to measure
+
+| Know | Believe | Still to measure |
+|---|---|---|
+| The full flow runs in the prototype | Fewer people stop during signup | How many finish each step |
+| Groups skip the single-company form | Owners understand add-ons better than plans | How many choose Multi-Company |
+| One login reaches every company | Fewer duplicate accounts | Accounts per business group |
 
 ## What I learned
 
-Asking one question at the right moment, *one company or many?*, removed a whole step for groups. Building the UI myself also let me test every state for real before handoff.
+- **One question at the right time beats a longer form.**
+- **Design the bad days too.** Expired, failed and full took more thought than the happy path.
+- **Building it myself tested every state.** A static file lets you forget the awkward ones.
 
 ## Next
 
-- An "Agent" account type for accountants and auditors who manage many clients
-- Archiving companies, and moving existing customers into a group
-- Inviting users across companies
+- An account type for accountants who look after many clients
+- Moving existing customers into a group
+- Inviting one person to several companies
