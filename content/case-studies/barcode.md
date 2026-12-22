@@ -1,104 +1,122 @@
 ---
-title: Barcodes & Scan-to-Bill
-description: Giving every item a label and letting cashiers bill by scanning, with a USB scanner, a laptop camera, or their own phone.
+title: "Barcodes & Scan-to-Bill"
+description: Letting any shop bill by scanning, with the phone already in the cashier's pocket.
 product: Providhy ERP
 role: Product Designer, also built the prototype
 year: 2026
 tools: Next.js, Ant Design, Figma, Jira
-cover: /case-studies/barcode/label-print.jpg
+cover: /case-studies/barcode/scan-bar.jpg
+preview: https://providhy-2-0.vercel.app
+accent: "#12807e"
 ---
 
-## Overview
+## At a glance
 
-After [Multi-Branch](/case-studies/multi-branch), shops needed a faster counter. I designed barcodes in Providhy from start to finish: generating them, printing labels, and **scanning items onto a Sales Invoice**. I built it as a working prototype in code in **2 days**.
+| | In short |
+|---|---|
+| **Problem** | Cashiers type or search for every item, and similar names lead to wrong picks |
+| **What I made** | Barcodes, label printing, and scanning onto a sales invoice |
+| **Main idea** | Use what the shop already has: a scanner, a laptop or a phone |
+| **Status** | Working prototype, designed and built in 2 days |
 
 ## The problem
 
-- Shops bill by **typing or searching** for every item. It's slow, and similar names lead to wrong picks.
-- Most products in Nepali shops have **no barcode we control**. Manufacturer codes are often missing or duplicated.
-- Many shops **don't own a scanner**. They have a laptop running Providhy and a phone in their pocket.
-- Food and medicine need the **right batch** on the bill, not just the right product.
+A cashier has a queue. For each item they type part of a name, read a list and hope they pick the right one. Four things make this harder in the shops we design for:
 
-## The goal
+- Many products have **no barcode the shop controls.** Maker codes can be missing or repeated.
+- Many shops **do not own a scanner.** They have a laptop and a phone.
+- Food and medicine need the **right batch**, not just the right product.
+- Prices change, so anything printed on a label can become wrong.
 
-Every physical item can carry a Providhy label. A cashier can bill by scanning with **whatever they already have**.
+**Goal:** every item can carry a label, and any cashier can bill by scanning it.
 
-## The new flow
+## The flow
+
+![A USB scanner, laptop camera and phone all follow the same rules](/case-studies/barcode/three-inputs.png)
 
 ```
-Save product / batch → barcode generated
-        ↓
-Print label (A4 sheet or thermal roll)
-        ↓
-Scan at the counter:
-  USB scanner  ·  laptop camera  ·  phone (scan a QR, no app)
-        ↓
-Line added to the Sales Invoice → save and print as usual
+Save product or batch   →  barcode is made
+Print label             →  A4 sheet or thermal roll
+Scan at the counter     →  line appears on the bill
+Save and print          →  same as before
 ```
 
-![Print preview of a product label](/case-studies/barcode/label-print.jpg)
+## Decision 1: Use the phone in their pocket
 
-## Key decisions
+**Problem.** Asking a small shop to buy a scanner stops the feature before it starts.
 
-1. **Every Goods product gets a barcode on save.** Nothing to fill in. Services and fixed assets don't get one.
-2. **Batch products get one barcode per batch,** and no product barcode, so there's never a "which code do I scan?" moment.
-3. **13 digits in the in-store range** (`2…`), so they never clash with real manufacturer barcodes.
-4. **The barcode encodes nothing.** Name, batch and expiry are looked up after the scan, so editing a product never breaks printed labels.
-5. **It never changes and is never reused.** It's unique per company and shared across branches.
-6. **Label text uses the company's chosen ID** (Item Code, SKU or System ID).
+**Choice.** The cashier picks "Use my phone as scanner", scans a QR with the normal camera, and a scan page opens. **No app and no login.** It pairs once per shift.
 
-## What I designed
+**Cost.** Phone cameras struggle with poor light and shiny wrapping. So there is a torch, a way to type the number, and support for USB scanners.
 
-**Phase 1: generate, show, print, find**
-- Barcodes are created wherever a product or batch is born: product form, purchase invoice, stock adjustment, plus a backfill for existing products
-- The barcode sits in the product Overview card, and each batch row has its own label
-- **Label printing** in two sizes, A4 (3 × 8) and thermal roll (50 × 25 mm). The output is a sharp PDF, and batch labels show "Batch X · Exp date"
-- In the products list, scanning a code opens the product directly, and you can bulk-print labels
+![The camera menu offers this laptop or the cashier's phone](/case-studies/barcode/scan-menu.jpg)
 
-![Barcode inside the product Overview card](/case-studies/barcode/overview.jpg)
+## Decision 2: The barcode stores nothing
 
-**Phase 2: scan to bill**
-- A **scan bar** on the Sales Invoice
-- **USB scanners** work anywhere on the page without stealing typing from Qty or Remarks
-- **Camera scanning**, using the laptop webcam or **the cashier's phone**: scan a QR and a scan page opens. No app, no login, and it **pairs once per shift**
-- **Unknown manufacturer codes** can be linked to a product once and are found directly after that
+**Problem.** If a label holds the name or price, every edit makes printed labels wrong.
 
-![Scan bar on the Sales Invoice](/case-studies/barcode/scan-bar.jpg)
+**Choice.** The code is only a number. Name, batch and expiry are looked up after the scan. It starts with 2, a range kept for in-store use, so it does not clash with makers' codes.
 
-![Phone scanner page](/case-studies/barcode/phone-scanner.jpg)
+I also **removed the price from the label.** A label with last month's price starts an argument at the counter.
 
-| Scan | Result |
+![The label: name, shop code, bars and number, with no price](/case-studies/barcode/label-print.jpg)
+
+## Decision 3: One item, one code to scan
+
+**Problem.** Medicine with batches first had two codes: one for the product, one for the batch. Which one should the cashier scan?
+
+**Choice.** Products with batches have **only batch barcodes.** The wrong scan is no longer possible.
+
+**Cost.** Every new batch needs new labels.
+
+## Decision 4: Stay quiet when it works
+
+**Problem.** My first idea was a pop-up message for each scan. On a busy bill they pile up and cover the screen.
+
+**Choice.** The row flashes green, and a short line beside the scan bar says what happened. Messages appear only when the cashier must act.
+
+![The same label scanned twice makes one row of two](/case-studies/barcode/scan-annotated.jpg)
+
+| What is scanned | What happens |
 |---|---|
-| New product | Adds a line, qty 1 |
-| Product already on bill | Qty +1 |
-| Batch product | Batch picked by **first expiry, first out** |
+| New item | Adds a line with quantity 1 |
+| Item already on the bill | Quantity goes up by 1 |
+| Item with batches | The batch that expires first is chosen |
 | Expired batch | Added, with a red "Expired" message |
-| Inactive product | Not added, message shown |
-| Unknown code | **Link to item** or **Create item** |
+| Inactive item | Not added, and the message says why |
+| Unknown code | "Link to item" or "Create item" |
 
-The changed row **flashes green** and scrolls into view. There's **no toast per scan**, because they pile up at a busy counter.
+## What changed along the way
 
-## Design iterations
+The first plan was sensible. Using the prototype showed simpler answers.
 
-Using the prototype showed me simpler answers than the first spec had.
-
-| First version | Final | Why |
+| First version | Final version | Why |
 |---|---|---|
-| Print dialog with many options | Pick a size → **print preview** | Matches how invoices already print. The preview *is* the confirmation |
-| Preview in a side drawer | **Centered popup** | A label is small, and in a drawer it was hard to check |
-| Price on the label | **No price** | Prices change, and printed labels would go stale |
-| Barcode in its own section | **Inside the first info card** | It's product identity, like SKU |
-| Product + batch barcodes | **Batch barcodes only** | Removes the ambiguous scan |
-| Regenerate barcode | **Paused** | It would break printed labels, with no real need yet |
+| Print dialog full of options | Pick a size, see the preview, print | The preview is the confirmation |
+| Preview in a side drawer | Preview in the centre | A label is small, and a drawer made it hard to check |
+| Barcode in its own section | Inside the first product card | It identifies the product, like the SKU |
+| Price on the label | No price | Printed prices go out of date |
+| Product and batch codes | Batch codes only | No more "which one do I scan?" |
+| "Regenerate barcode" button | Paused | One click would break every printed label |
 
-## Outcome
+![The barcode sits with the product's other identity details](/case-studies/barcode/overview.jpg)
 
-- A **working prototype** of the full journey, from label generation to scan-to-bill, with real printing, real camera scanning and real phone pairing
-- **Any shop can scan at zero hardware cost,** using a phone they already own
-- One scan function serves all three input methods and reuses the invoice's existing pricing, VAT and stock rules
+## What I left out
+
+- **Regenerate.** I built it, then paused it. Nobody needed it yet, and it could do real damage.
+- **Labels for weighed goods.** These need a different kind of code.
+- **Scanning in purchases and transfers.** The scan logic can be reused, but billing came first.
+
+## What I know, believe and still need to measure
+
+| Know | Believe | Still to measure |
+|---|---|---|
+| Printing, camera scanning and phone pairing work | Scanning is faster than searching | Time to bill 10 items, typed and scanned |
+| All three ways to scan share one set of rules | Fewer wrong items reach the bill | Corrected bills per week |
+| It needs no new hardware | Cashiers will pair without help | How many pair on the first try |
 
 ## What I learned
 
-- **Prototype in code.** Real printing and a real camera showed problems no static mockup would, like toast spam and the drawer being wrong for a small label.
-- **Design out ambiguity instead of explaining it.** Dropping the price and the product barcodes for batch items removed whole classes of errors.
-- **Ship less when it's risky.** Pausing Regenerate was better than shipping it half-safe.
+- **Build it to feel it.** A static mockup would not have shown the pile of messages or the awkward drawer.
+- **Remove the choice instead of explaining it.** Dropping one barcode did more than any help text.
+- **Leaving something out is also shipping.** Pausing "Regenerate" protected every label already printed.

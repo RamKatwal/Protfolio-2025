@@ -1,78 +1,90 @@
 ---
-title: Multi-Branch & Stock Transfer
-description: Letting one company run many branches, and move stock between them without losing track.
+title: "Multi-Branch & Stock Transfer"
+description: Moving stock between branches so nothing gets lost on the way.
 product: Providhy ERP
-role: Product Designer, also built the UI
+role: Product Designer, also built the prototype
 year: 2026
 tools: Figma, Next.js, Jira
-cover: /case-studies/multi-branch/branches.jpg
-preview: https://multibranch-kohl.vercel.app/admin
+cover: /case-studies/multi-branch/both-sides.jpg
+preview: https://providhy-2-0.vercel.app/inventory/stock-transfer
+accent: "#12807e"
 ---
 
-## Overview
+## At a glance
 
-After [Multi-Company](/case-studies/multi-company), the next step was **branches inside one company**, like a pharmacy with 3 outlets. I designed the whole branch journey, from buying branches and setting them up to moving stock between them and reporting on it.
+| | In short |
+|---|---|
+| **Problem** | When stock left one branch, the other side could not see it coming |
+| **What I made** | The branch journey: buying branches, setting them up, moving stock, reporting |
+| **Main idea** | Send, wait where the other side can see it, accept. The same in both directions |
+| **Status** | Working prototype with demo data |
 
 ## The problem
 
-- Providhy could run many companies, but **not many branches inside one company**.
-- When Head Office sent stock, **the branch couldn't see what was waiting** for it.
-- When a branch sent stock back, **Head Office couldn't see the return at all**. The goods were "in the air".
-- Transfer reports **couldn't be filtered by branch** and didn't show which documents made up a number.
+Picture a pharmacy with a head office and two branches. Head Office sends 10 strips of paracetamol to Pokhara. Then three things go wrong:
 
-## The goal
+- **Pokhara cannot see** that anything is on its way.
+- When Pokhara sends stock back, **Head Office cannot see the return.**
+- The report shows a total, but not **which documents** made it.
 
-One branch model that works from **buying → setup → daily stock movement → reports**. Every document should show up on the side that has to act on it.
+Between leaving and arriving, the goods were "in the air".
 
-## The new flow
+## The flow
 
-```
-Buy branches → Add branches → Switch branch
+![Four documents, one repeating rule](/case-studies/multi-branch/one-pattern.png)
 
-   HEAD OFFICE                        BRANCH
-1. Send stock      ── sends ──►  Pending from Head Office
-                                 2. Receive stock
-                                 3. Return stock ──┐
-Pending from branches  ◄───────────────────────────┘
-4. Receive return
+## Decision 1: Put waiting stock where people already look
 
-Reports: filter by branch → open a product → its documents
-```
+**Problem.** Nobody searches for something they do not know exists.
 
-![Stock transfers between Head Office and a branch](/case-studies/multi-branch/stock-transfer.jpg)
+**Choice.** When Head Office approves a transfer, a receipt appears by itself in the branch's **Pending** tab. The branch does not create anything. It opens, checks and approves.
 
-## Key decisions
+![Head Office sees everything it sent. Pokhara sees only its own work](/case-studies/multi-branch/both-sides.jpg)
 
-1. **Head Office is free.** Each company's current setup becomes its Head Office. Extra branches are bought as one pool and assigned to any company.
-2. **One pattern, two directions.** "Send → shows as pending → receive" works the same both ways. I designed it once and reused it.
-3. **Pending tab with a count badge.** Users don't search for what to receive. It waits for them.
-4. **Receive from a reference, never by hand.** The form fills itself in. Users only type "Receive now", which can't be more than what's pending.
-5. **Partial is OK.** Receive 6 of 10 and the other 4 stay pending. The sender sees "Partially received 6/10".
-6. **Stock moves only on approval,** so drafts never change inventory.
-7. **Returns always start at the branch,** with a required reason: excess, damaged, expired, wrong item, or other.
-8. **The branch filter means "the other side".** So the report answers "what did we send to Pokhara?"
+## Decision 2: Fill in the receipt, never retype it
 
-![Pending from Head Office tab](/case-studies/multi-branch/pending.png)
+**Problem.** If a branch types what it received, small mistakes make two versions of the truth.
 
-![Receive form: Sent, Pending, Receive now](/case-studies/multi-branch/receive-form.png)
+**Choice.** The receipt comes from the transfer, with items, quantities and rates already in place, and a link back to the original.
 
-## What I designed
+**Cost.** The branch approves the whole transfer in one step. If only part of it arrives, that must be handled separately.
 
-- **Pricing:** a Multi-Branch add-on with a branch stepper in signup and billing
-- **Admin Console:** branch list per company, add/edit dialog with an auto-suggested code, Head Office badge, limit and empty states
-- **In the app:** a company and branch switcher, and "Head Office only" states
-- **Stock transfer:** 4 document types, Pending tabs on both sides, receive and return forms with quantity limits, progress statuses, and void rules
-- **Reports:** 4 transfer reports with a branch filter and product rows that expand into their documents
-- **Groundwork:** a Location field on invoices and products, plus location-based stock reports
+![The receipt carries its source document, items and quantities](/case-studies/multi-branch/receipt.jpg)
 
-![Transfer report with an expanded product row](/case-studies/multi-branch/report.png)
+## Decision 3: One pattern, two directions
 
-## Outcome
+**Problem.** A transfer and a return look like two features, with two sets of screens to learn.
 
-- A **full branch journey**, from purchase to reports, as a **clickable prototype in code** with matching Figma screens
-- Every transfer is **visible to both sides**, so nothing is "in the air" anymore
-- Edge cases are handled: receiving or returning too much, voiding a document that others depend on, the wrong role opening a page, and companies without the add-on
+**Choice.** I treated them as one rule running both ways. A return waits for Head Office just as a transfer waits for the branch.
+
+| | Head Office to branch | Branch to Head Office |
+|---|---|---|
+| **Send** | Internal Transfer | Stock Return |
+| **Wait** | Branch's Pending tab | Request to Head Office |
+| **Accept** | Internal Transfer Receipt | Internal Transfer Return |
+
+## Decision 4: Stock moves only on approval
+
+**Problem.** A half-finished form should not change what the shelf says.
+
+**Choice.** New documents start as drafts. Head Office stock goes down when the transfer is approved. A pending transfer can still be cancelled.
+
+## Setting up branches
+
+Each company's existing setup becomes its **Head Office**, at no extra cost. More branches are bought as one pool and given to any company.
+
+![Branches for each company, managed in one place](/case-studies/multi-branch/branches.jpg)
+
+## What I know, believe and still need to measure
+
+| Know | Believe | Still to measure |
+|---|---|---|
+| Both sides can see every transfer | Fewer phone calls asking "did it arrive?" | Time from sent to accepted |
+| Receipts are filled in automatically | Fewer mismatches between branches | Transfers corrected per month |
+| Transfers and returns share one rule | Learning one teaches the other | Can a new user do a return without help? |
 
 ## What I learned
 
-Design the flow as a **reusable pattern first**. Once "send, pending, receive" worked, most screens became small variations of it.
+- **Design the rule before the screens.** Once "send, wait, accept" worked, most screens were small variations.
+- **Visibility was the real feature.** The forms were easy. Showing the right thing to the right side was the work.
+- **Always test the other side.** A transfer looks finished to the sender long before it is finished for the receiver.
