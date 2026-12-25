@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ExternalLink } from "@/components/site/ExternalLink";
 import { isTodo } from "@/lib/todo";
 
 export type ProjectItem = {
@@ -12,22 +11,50 @@ export type ProjectItem = {
   tag?: string;
 };
 
+/** Side projects: small cards in a row, logo on a tile, the whole card is the link. */
 export function ProjectList({ items }: { items: ProjectItem[] }) {
   return (
-    <ul>
-      {items.map((p) => {
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {items.map((p, i) => {
         const meta = [p.platform, p.year].filter(Boolean).join(", ");
         const second = [isTodo(p.description) ? null : p.description, meta || null].filter(Boolean).join(" · ");
+        const internal = p.url?.startsWith("/");
+        const inner = (
+          <>
+            <span className="grid size-9 flex-none place-items-center rounded-lg bg-background shadow-surface dark:bg-zinc-100 transition-[rotate,scale] duration-300 ease-[var(--ease-out)] group-hover:-rotate-6 group-hover:scale-105">
+              <Image src={p.logo} alt="" width={40} height={40} sizes="20px" className="size-5 object-contain" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-2 text-foreground">
+                <span className="link-draw">{p.title}</span>
+                {p.tag && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-green/10 px-1.5 text-[10px]/4 text-green">
+                    <span aria-hidden className="size-1 rounded-full bg-green" />
+                    {p.tag}
+                  </span>
+                )}
+              </span>
+              {second && <span className="line-clamp-2 block text-pretty text-muted-foreground">{second}</span>}
+            </span>
+            {p.url && (
+              <span aria-hidden className="text-muted-foreground transition-[translate,color] duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground">
+                ↗
+              </span>
+            )}
+          </>
+        );
+        const card =
+          "press-soft group flex items-center gap-3 rounded-xl p-3 shadow-surface transition-[box-shadow] duration-200 hover:[box-shadow:var(--shadow-border-hover)] after:hidden";
         return (
-          <li key={p.title} className="grid grid-cols-[1rem_1fr] gap-x-3 not-first:mt-5">
-            <Image src={p.logo} alt="" width={16} height={16} sizes="16px" className="mt-0.5 size-4 object-contain" />
-            <div>
-              <p>
-                {p.url ? <ExternalLink href={p.url}>{p.title}</ExternalLink> : p.title}
-                {p.tag && <mark className="ml-2 text-muted-foreground">{p.tag}</mark>}
-              </p>
-              {second && <p className="text-pretty text-muted-foreground">{second}</p>}
-            </div>
+          <li key={p.title} data-reveal style={{ "--i": i } as React.CSSProperties}>
+            {p.url ? (
+              <a href={p.url} className={card} {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+                {inner}
+                {!internal && <span className="sr-only"> (opens in new tab)</span>}
+              </a>
+            ) : (
+              <div className={card}>{inner}</div>
+            )}
           </li>
         );
       })}

@@ -255,3 +255,124 @@ details summary::-webkit-details-marker {
 @keyframes cs-zoom {
   from { opacity: 0; transform: scale(0.97); }
 }
+
+/* ───────── Home ───────── */
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Depth without a hard border: ring + lift + ambient. */
+  --shadow-border: 0 0 0 1px oklch(0 0 0 / 0.07), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px 0 oklch(0 0 0 / 0.04);
+  --shadow-border-hover: 0 0 0 1px oklch(0 0 0 / 0.1), 0 2px 4px -1px oklch(0 0 0 / 0.08), 0 8px 16px -4px oklch(0 0 0 / 0.08);
+}
+.dark {
+  --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
+  --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.14);
+}
+
+@layer utilities {
+  /* Press feedback for anything clickable. */
+  .press {
+    transition: scale 150ms ease-out;
+  }
+  .press:active {
+    scale: 0.96;
+  }
+  .press-soft {
+    transition: scale 150ms ease-out;
+  }
+  .press-soft:active {
+    scale: 0.985;
+  }
+
+  /* Underline that draws in from the leading edge on hover (real pointers only). */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 250ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-draw:hover,
+    .group:hover .link-draw {
+      background-size: 100% 1px;
+    }
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(var(--color-muted) 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+
+  .shadow-surface {
+    box-shadow: var(--shadow-border);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Live dot: a soft ring that breathes outward. */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-green);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: live-ring 2.4s var(--ease-out) infinite;
+  }
+}
+@keyframes live-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  70%, 100% { transform: scale(3); opacity: 0; }
+}
+
+/* First-load entrance: split into chunks, stagger, blur → sharp. Runs once. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 700ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+}
+
+/* Scroll reveal: home sections and their rows, staggered by --i. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    transition:
+      opacity 600ms var(--ease-out),
+      transform 600ms var(--ease-out),
+      filter 600ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 50ms);
+  }
+  .reveal-ready [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .clock-colon {
+    animation: colon 2s steps(1) infinite;
+  }
+}
+@keyframes colon {
+  50% { opacity: 0.25; }
+}

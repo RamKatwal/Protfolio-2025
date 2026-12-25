@@ -23,7 +23,7 @@ export function SiteNav() {
               <Link
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-block py-1 ${active ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                className={`press inline-block py-1 transition-colors ${active ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 {link.label}
               </Link>

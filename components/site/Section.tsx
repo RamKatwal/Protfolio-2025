@@ -7,33 +7,58 @@ type Cta = { href: string; label: string; external?: boolean };
 export function Section({
   title,
   id,
+  index,
+  count,
   cta,
   aside,
   children,
 }: {
   title: string;
   id?: string;
+  /** Section number shown before the title, e.g. 2 → "02". */
+  index?: number;
+  /** How many items the section holds, shown after the title. */
+  count?: number;
   cta?: Cta;
   /** Right-gutter content; used instead of `cta` when it isn't a single link. */
   aside?: ReactNode;
   children: ReactNode;
 }) {
-  const ctaClass = "text-muted-foreground hover:text-foreground";
+  const ctaClass = "group inline-flex items-center gap-1 text-muted-foreground hover:text-foreground";
   return (
-    <section
-      aria-labelledby={id}
-      className="mt-20 border-t border-separator px-4 pt-20 lg:px-20"
-    >
-      <div className="mx-auto grid max-w-prose grid-cols-1 items-start gap-y-10 lg:max-w-none lg:grid-cols-[1fr_65ch_1fr]">
-        <h2 id={id} className="scroll-mt-20">{title}</h2>
+    <section aria-labelledby={id} className="mt-20 border-t border-separator px-4 pt-20 lg:px-20">
+      <div className="mx-auto grid max-w-prose grid-cols-1 items-start gap-y-10 lg:max-w-none lg:grid-cols-[1fr_65ch_1fr] lg:gap-x-10">
+        {/* Sticky on desktop, so the title stays beside a long list. */}
+        <div className="lg:sticky lg:top-20" data-reveal>
+          <h2 id={id} className="flex scroll-mt-20 items-baseline gap-3">
+            {index !== undefined && (
+              <span aria-hidden className="tnum text-muted-foreground/70">
+                {String(index).padStart(2, "0")}
+              </span>
+            )}
+            <span>{title}</span>
+            {count !== undefined && (
+              <span className="tnum rounded-full bg-muted px-1.5 text-[10px]/4 text-muted-foreground">
+                <span className="sr-only">(</span>
+                {count}
+                <span className="sr-only"> items)</span>
+              </span>
+            )}
+          </h2>
+        </div>
         <div className="min-w-0">{children}</div>
         {(cta || aside) && (
-          <footer className="flex lg:justify-end lg:text-right">
+          <footer className="flex lg:sticky lg:top-20 lg:justify-end lg:text-right" data-reveal>
             {aside ??
               (cta!.external ? (
-                <ExternalLink href={cta!.href} className={ctaClass}>{cta!.label}</ExternalLink>
+                <ExternalLink href={cta!.href} className={ctaClass}>
+                  <span className="link-draw">{cta!.label}</span>
+                </ExternalLink>
               ) : (
-                <Link href={cta!.href} className={ctaClass}>{cta!.label}</Link>
+                <Link href={cta!.href} className={ctaClass}>
+                  <span className="link-draw">{cta!.label}</span>
+                  <span aria-hidden className="transition-transform duration-200 ease-out group-hover:translate-x-0.5">→</span>
+                </Link>
               ))}
           </footer>
         )}

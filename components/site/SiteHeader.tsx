@@ -5,7 +5,7 @@ import { SiteNav } from "./SiteNav";
 export function SiteHeader() {
   return (
     <header className="px-4">
-      <div className="mx-auto flex max-w-prose items-start justify-between gap-4">
+      <div className="mx-auto flex max-w-prose flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1>
             <Link href="/">{site.name}</Link>
