@@ -77,7 +77,6 @@ export default function Home() {
         title="Latest work"
         id="latest-work"
         index={4}
-        wide
         cta={{ href: social("GitHub"), label: "View on GitHub", external: true }}
       >
         <LatestWork username={githubUser} />

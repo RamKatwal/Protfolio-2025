@@ -199,7 +199,7 @@ details summary::-webkit-details-marker {
 /* Phones: keep the blocks full size and scroll sideways, starting at the latest week (rtl scroller, ltr content). */
 .gh-calendar .react-activity-calendar__scroll-container { direction: rtl; scrollbar-width: none; }
 .gh-calendar .react-activity-calendar__calendar { direction: ltr; }
-/* Desktop: the section runs into the right gutter, so scale the SVG to fill it. */
+/* Desktop: scale the SVG to the column width (it is close to its natural size). */
 @media (min-width: 64rem) {
   .gh-calendar .react-activity-calendar { width: 100% !important; }
   .gh-calendar .react-activity-calendar__scroll-container { overflow: visible !important; }

@@ -11,7 +11,6 @@ export function Section({
   count,
   cta,
   aside,
-  wide,
   children,
 }: {
   title: string;
@@ -23,38 +22,11 @@ export function Section({
   cta?: Cta;
   /** Right-gutter content; used instead of `cta` when it isn't a single link. */
   aside?: ReactNode;
-  /** On desktop, let the content run into the right gutter too (the CTA moves under the title). */
-  wide?: boolean;
   children: ReactNode;
 }) {
-  const ctaClass =
-    "group inline-flex items-center gap-1 text-muted-foreground hover:text-foreground";
-  const footer = (className: string) =>
-    (cta || aside) && (
-      <footer className={className} data-reveal>
-        {aside ??
-          (cta!.external ? (
-            <ExternalLink href={cta!.href} className={ctaClass}>
-              <span className="link-draw">{cta!.label}</span>
-            </ExternalLink>
-          ) : (
-            <Link href={cta!.href} className={ctaClass}>
-              <span className="link-draw">{cta!.label}</span>
-              <span
-                aria-hidden
-                className="transition-transform duration-200 ease-out group-hover:translate-x-0.5"
-              >
-                →
-              </span>
-            </Link>
-          ))}
-      </footer>
-    );
+  const ctaClass = "group inline-flex items-center gap-1 text-muted-foreground hover:text-foreground";
   return (
-    <section
-      aria-labelledby={id}
-      className="mt-20 border-t border-separator px-4 pt-20 lg:px-20"
-    >
+    <section aria-labelledby={id} className="mt-20 border-t border-separator px-4 pt-20 lg:px-20">
       <div className="mx-auto grid max-w-prose grid-cols-1 items-start gap-y-10 lg:max-w-none lg:grid-cols-[1fr_65ch_1fr] lg:gap-x-10">
         {/* Sticky on desktop, so the title stays beside a long list. */}
         <div className="lg:sticky lg:top-20" data-reveal>
@@ -73,15 +45,22 @@ export function Section({
               </span>
             )}
           </h2>
-          {wide && footer("mt-3 hidden lg:flex")}
         </div>
-        <div className={wide ? "min-w-0 lg:col-span-2" : "min-w-0"}>
-          {children}
-        </div>
-        {footer(
-          wide
-            ? "flex lg:hidden"
-            : "flex lg:sticky lg:top-20 lg:justify-end lg:text-right",
+        <div className="min-w-0">{children}</div>
+        {(cta || aside) && (
+          <footer className="flex lg:sticky lg:top-20 lg:justify-end lg:text-right" data-reveal>
+            {aside ??
+              (cta!.external ? (
+                <ExternalLink href={cta!.href} className={ctaClass}>
+                  <span className="link-draw">{cta!.label}</span>
+                </ExternalLink>
+              ) : (
+                <Link href={cta!.href} className={ctaClass}>
+                  <span className="link-draw">{cta!.label}</span>
+                  <span aria-hidden className="transition-transform duration-200 ease-out group-hover:translate-x-0.5">→</span>
+                </Link>
+              ))}
+          </footer>
         )}
       </div>
     </section>
