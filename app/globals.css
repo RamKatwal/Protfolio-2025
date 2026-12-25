@@ -199,7 +199,12 @@ details summary::-webkit-details-marker {
 /* Phones: keep the blocks full size and scroll sideways, starting at the latest week (rtl scroller, ltr content). */
 .gh-calendar .react-activity-calendar__scroll-container { direction: rtl; scrollbar-width: none; }
 .gh-calendar .react-activity-calendar__calendar { direction: ltr; }
-/* Desktop: scale the SVG to the column width (it is close to its natural size). */
+/* The footer is HTML, so it never scales: keep it at body size. Month labels are drawn at 18px so they land near 11px once the full year is scaled into the column on desktop. */
+.gh-calendar .react-activity-calendar__footer { font-size: 12px !important; }
+@media (max-width: 63.99rem) {
+  .gh-calendar .react-activity-calendar__legend-month text { font-size: 12px; }
+}
+/* Desktop: scale the full year down to the column width. */
 @media (min-width: 64rem) {
   .gh-calendar .react-activity-calendar { width: 100% !important; }
   .gh-calendar .react-activity-calendar__scroll-container { overflow: visible !important; }

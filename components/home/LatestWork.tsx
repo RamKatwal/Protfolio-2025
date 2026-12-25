@@ -31,7 +31,7 @@ export async function LatestWork({ username }: { username: string }) {
 
   return (
     <div>
-      <div data-reveal className="rounded-xl p-4 shadow-surface">
+      <div data-reveal className="rounded-xl p-3 shadow-surface">
         <ContributionGraph username={username} />
       </div>
       {repos?.length ? (

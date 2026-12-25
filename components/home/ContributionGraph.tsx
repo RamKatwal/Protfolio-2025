@@ -9,10 +9,6 @@ const theme = {
   dark: ["#191a1d", "#14532d", "#15803d", "#22c55e", "#86efac"],
 };
 
-// The last ~6 months: a full year in a 65ch column makes the squares too small to read.
-const WEEKS = 26;
-const lastMonths = <T,>(days: T[]) => days.slice(-(WEEKS * 7 + 1));
-
 export function ContributionGraph({ username }: { username: string }) {
   const { resolvedTheme } = useTheme();
 
@@ -29,12 +25,12 @@ export function ContributionGraph({ username }: { username: string }) {
         username={username}
         colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
         theme={theme}
-        blockSize={13}
-        blockMargin={4}
+        blockSize={12}
+        blockMargin={2}
         blockRadius={2}
-        fontSize={12}
-        transformData={lastMonths}
-        labels={{ totalCount: "{{count}} contributions in the last 6 months" }}
+        fontSize={18}
+        year={new Date().getFullYear()}
+        labels={{ totalCount: "{{count}} contributions in {{year}}" }}
         errorMessage="Couldn't load contributions right now."
       />
     </a>
