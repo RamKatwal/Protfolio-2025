@@ -1,5 +1,12 @@
 [
   {
+    "title": "Mybills",
+    "description": "Snap a bill and split it with your group",
+    "url": "/case-studies/mybills",
+    "logo": "/images/mybills-logo.svg",
+    "tag": "New"
+  },
+  {
     "title": "Design.Web",
     "description": "Curated sites from the internet",
     "url": "https://www.designdotweb.site/",
@@ -9,7 +16,6 @@
     "title": "Design.Pin",
     "description": "Minimal bookmarks site",
     "url": "https://www.designdotpin.site/",
-    "logo": "/images/designdotpin-logo.svg",
-    "tag": "New"
+    "logo": "/images/designdotpin-logo.svg"
   }
 ]
