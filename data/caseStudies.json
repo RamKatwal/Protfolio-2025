@@ -1,5 +1,18 @@
 [
   {
+    "title": "Mybills",
+    "description": "Snap a bill, let the AI read it, and split it with your group",
+    "logo": "/images/ramlogo.png",
+    "href": "/case-studies/mybills",
+    "links": [
+      {
+        "label": "Case study",
+        "url": "/case-studies/mybills"
+      }
+    ],
+    "year": 2026
+  },
+  {
     "title": "Meat Management System",
     "description": "Helping a meat shop see what is left, what was lost, and what it really earned",
     "logo": "/images/ramlogo.png",
