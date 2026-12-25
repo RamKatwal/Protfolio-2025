@@ -30,12 +30,13 @@
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11L11 5M6 5h5v5'/%3E%3C/svg%3E");
 }
 
+/* Dark follows T3 Code: true black canvas, neutral (not blue-tinted) greys, hairlines as white at low alpha. */
 .dark {
-  --background: var(--color-zinc-950);
-  --foreground: var(--color-zinc-50);
-  --muted: var(--color-zinc-800);
-  --muted-foreground: var(--color-zinc-400);
-  --separator: var(--color-zinc-800);
+  --background: #000;
+  --foreground: #f1f3f7;
+  --muted: #191a1d;
+  --muted-foreground: #a3a3a3;
+  --separator: #ffffff14;
   --red: var(--color-red-500);
   --green: var(--color-green-500);
   --purple: var(--color-purple-500);
@@ -195,9 +196,20 @@ details summary::-webkit-details-marker {
 }
 
 /* GitHub calendar: scale to the column, never scroll. */
-.gh-calendar .react-activity-calendar { width: 100% !important; }
-.gh-calendar .react-activity-calendar__scroll-container { overflow: visible !important; }
-.gh-calendar .react-activity-calendar__calendar { width: 100% !important; height: auto !important; }
+/* Phones: keep the blocks full size and scroll sideways, starting at the latest week (rtl scroller, ltr content). */
+.gh-calendar .react-activity-calendar__scroll-container { direction: rtl; scrollbar-width: none; }
+.gh-calendar .react-activity-calendar__calendar { direction: ltr; }
+/* The footer is HTML, so it never scales: keep it at body size. Month labels are drawn at 18px so they land near 11px once the full year is scaled into the column on desktop. */
+.gh-calendar .react-activity-calendar__footer { font-size: 12px !important; }
+@media (max-width: 63.99rem) {
+  .gh-calendar .react-activity-calendar__legend-month text { font-size: 12px; }
+}
+/* Desktop: scale the full year down to the column width. */
+@media (min-width: 64rem) {
+  .gh-calendar .react-activity-calendar { width: 100% !important; }
+  .gh-calendar .react-activity-calendar__scroll-container { overflow: visible !important; }
+  .gh-calendar .react-activity-calendar__calendar { width: 100% !important; height: auto !important; }
+}
 
 /* ───────── Case studies ───────── */
 
@@ -254,4 +266,125 @@ details summary::-webkit-details-marker {
 }
 @keyframes cs-zoom {
   from { opacity: 0; transform: scale(0.97); }
+}
+
+/* ───────── Home ───────── */
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Depth without a hard border: ring + lift + ambient. */
+  --shadow-border: 0 0 0 1px oklch(0 0 0 / 0.07), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px 0 oklch(0 0 0 / 0.04);
+  --shadow-border-hover: 0 0 0 1px oklch(0 0 0 / 0.1), 0 2px 4px -1px oklch(0 0 0 / 0.08), 0 8px 16px -4px oklch(0 0 0 / 0.08);
+}
+.dark {
+  --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
+  --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.14);
+}
+
+@layer utilities {
+  /* Press feedback for anything clickable. */
+  .press {
+    transition: scale 150ms ease-out;
+  }
+  .press:active {
+    scale: 0.96;
+  }
+  .press-soft {
+    transition: scale 150ms ease-out;
+  }
+  .press-soft:active {
+    scale: 0.985;
+  }
+
+  /* Underline that draws in from the leading edge on hover (real pointers only). */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 250ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-draw:hover,
+    .group:hover .link-draw {
+      background-size: 100% 1px;
+    }
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(var(--color-muted) 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+
+  .shadow-surface {
+    box-shadow: var(--shadow-border);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Live dot: a soft ring that breathes outward. */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-green);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: live-ring 2.4s var(--ease-out) infinite;
+  }
+}
+@keyframes live-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  70%, 100% { transform: scale(3); opacity: 0; }
+}
+
+/* First-load entrance: split into chunks, stagger, blur → sharp. Runs once. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 700ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+}
+
+/* Scroll reveal: home sections and their rows, staggered by --i. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    transition:
+      opacity 600ms var(--ease-out),
+      transform 600ms var(--ease-out),
+      filter 600ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 50ms);
+  }
+  .reveal-ready [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .clock-colon {
+    animation: colon 2s steps(1) infinite;
+  }
+}
+@keyframes colon {
+  50% { opacity: 0.25; }
 }
