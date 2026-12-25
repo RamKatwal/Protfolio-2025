@@ -30,12 +30,13 @@
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11L11 5M6 5h5v5'/%3E%3C/svg%3E");
 }
 
+/* Dark follows T3 Code: true black canvas, neutral (not blue-tinted) greys, hairlines as white at low alpha. */
 .dark {
-  --background: var(--color-zinc-950);
-  --foreground: var(--color-zinc-50);
-  --muted: var(--color-zinc-800);
-  --muted-foreground: var(--color-zinc-400);
-  --separator: var(--color-zinc-800);
+  --background: #000;
+  --foreground: #f1f3f7;
+  --muted: #191a1d;
+  --muted-foreground: #a3a3a3;
+  --separator: #ffffff14;
   --red: var(--color-red-500);
   --green: var(--color-green-500);
   --purple: var(--color-purple-500);
@@ -195,9 +196,15 @@ details summary::-webkit-details-marker {
 }
 
 /* GitHub calendar: scale to the column, never scroll. */
-.gh-calendar .react-activity-calendar { width: 100% !important; }
-.gh-calendar .react-activity-calendar__scroll-container { overflow: visible !important; }
-.gh-calendar .react-activity-calendar__calendar { width: 100% !important; height: auto !important; }
+/* Phones: keep the blocks full size and scroll sideways, starting at the latest week (rtl scroller, ltr content). */
+.gh-calendar .react-activity-calendar__scroll-container { direction: rtl; scrollbar-width: none; }
+.gh-calendar .react-activity-calendar__calendar { direction: ltr; }
+/* Desktop: the section runs into the right gutter, so scale the SVG to fill it. */
+@media (min-width: 64rem) {
+  .gh-calendar .react-activity-calendar { width: 100% !important; }
+  .gh-calendar .react-activity-calendar__scroll-container { overflow: visible !important; }
+  .gh-calendar .react-activity-calendar__calendar { width: 100% !important; height: auto !important; }
+}
 
 /* ───────── Case studies ───────── */
 

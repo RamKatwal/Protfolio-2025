@@ -1,4 +1,4 @@
-import { Intro, type IntroStats } from "@/components/home/Intro";
+import { Intro } from "@/components/home/Intro";
 import type { CaseStudy } from "@/components/home/CaseStudies";
 import { CaseStudyRows, type CaseRow } from "@/components/home/CaseStudyRows";
 import { ExperienceList } from "@/components/home/ExperienceList";
@@ -43,29 +43,14 @@ function caseRows(): CaseRow[] {
   });
 }
 
-/** Years since the earliest role in data/experience.json. */
-function yearsDesigning() {
-  const first = (experience as { startDate: string }[]).map((j) => j.startDate).sort()[0];
-  const [y, m] = first.split("-").map(Number);
-  const now = new Date();
-  return Math.floor((now.getUTCFullYear() * 12 + now.getUTCMonth() + 1 - (y * 12 + m)) / 12);
-}
-
 export default function Home() {
   const now = getNow();
   const nowItems = done(now.items);
   const rows = caseRows();
-  const written = rows.filter((r) => r.decisions > 0);
-  const stats: IntroStats = [
-    { label: "Case studies", value: written.length },
-    { label: "Decisions", value: written.reduce((n, r) => n + r.decisions, 0) },
-    { label: "Live demos", value: written.filter((r) => r.preview).length },
-    { label: "Designing", value: `${yearsDesigning()}+ yrs` },
-  ];
 
   return (
     <Reveal>
-      <Intro stats={stats} />
+      <Intro />
 
       <Section title="Case studies" id="case-studies" index={1} count={rows.length}>
         <CaseStudyRows
@@ -92,6 +77,7 @@ export default function Home() {
         title="Latest work"
         id="latest-work"
         index={4}
+        wide
         cta={{ href: social("GitHub"), label: "View on GitHub", external: true }}
       >
         <LatestWork username={githubUser} />

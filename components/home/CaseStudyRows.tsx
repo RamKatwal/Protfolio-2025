@@ -129,7 +129,7 @@ export function CaseStudyRows({ items, more }: { items: CaseRow[]; more?: { href
         className="pointer-events-none absolute left-[calc(100%+2.5rem)] top-0 hidden w-[min(22rem,calc((100vw-65ch-15rem)/2))] transition-[translate,opacity] duration-300 ease-[var(--ease-out)] xl:block"
         style={{ translate: `0 ${y}px`, opacity: active === null ? 0 : 1 }}
       >
-        <div className="relative aspect-[16/11] overflow-hidden rounded-xl bg-white shadow-surface dark:bg-zinc-900">
+        <div className="relative aspect-[16/11] overflow-hidden rounded-xl bg-white shadow-surface dark:bg-[#111]">
           {items.map((cs, i) =>
             cs.cover ? (
               <Image

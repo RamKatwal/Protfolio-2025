@@ -11,10 +11,10 @@ export type ProjectItem = {
   tag?: string;
 };
 
-/** Side projects: small cards in a row, logo on a tile, the whole card is the link. */
+/** Side projects: one full-width card each, so the line under the name fits on one line; logo on a tile, the whole card is the link. */
 export function ProjectList({ items }: { items: ProjectItem[] }) {
   return (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-2">
       {items.map((p, i) => {
         const meta = [p.platform, p.year].filter(Boolean).join(", ");
         const second = [isTodo(p.description) ? null : p.description, meta || null].filter(Boolean).join(" · ");
@@ -34,7 +34,7 @@ export function ProjectList({ items }: { items: ProjectItem[] }) {
                   </span>
                 )}
               </span>
-              {second && <span className="line-clamp-2 block text-pretty text-muted-foreground">{second}</span>}
+              {second && <span className="block truncate text-muted-foreground">{second}</span>}
             </span>
             {p.url && (
               <span aria-hidden className="text-muted-foreground transition-[translate,color] duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground">

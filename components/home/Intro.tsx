@@ -4,7 +4,6 @@ import site from "@/data/site.json";
 import { isTodo } from "@/lib/todo";
 import { LiveClock } from "./LiveClock";
 
-export type IntroStats = { label: string; value: number | string }[];
 
 /** Each word gets its own stagger step, so the line settles in from left to right. */
 function Words({ text, from }: { text: string; from: number }) {
@@ -16,7 +15,7 @@ function Words({ text, from }: { text: string; from: number }) {
   ));
 }
 
-export function Intro({ stats }: { stats: IntroStats }) {
+export function Intro() {
   const { lead, body } = site.intro;
   // It follows "Hi, I'm Ram," so it starts lower-case.
   const headline = site.intro.headline.charAt(0).toLowerCase() + site.intro.headline.slice(1);
@@ -80,19 +79,6 @@ export function Intro({ stats }: { stats: IntroStats }) {
             <span aria-hidden className="transition-transform duration-200 ease-out group-hover:translate-x-0.5">→</span>
           </Link>
         </div>
-
-        {/* Proof, counted from the content itself. */}
-        <dl
-          className="enter mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-separator shadow-surface sm:grid-cols-4"
-          style={{ "--i": 6 + headWords + leadWords } as React.CSSProperties}
-        >
-          {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse gap-1 bg-background px-3.5 py-3.5">
-              <dt className="whitespace-nowrap text-muted-foreground">{s.label}</dt>
-              <dd className="tnum text-lg/6 text-foreground">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </div>
   );
