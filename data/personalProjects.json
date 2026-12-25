@@ -16,7 +16,6 @@
     "title": "Design.Pin",
     "description": "Minimal bookmarks site",
     "url": "https://www.designdotpin.site/",
-    "logo": "/images/designdotpin-logo.svg",
-    "tag": "New"
+    "logo": "/images/designdotpin-logo.svg"
   }
 ]
