@@ -2,7 +2,7 @@
   {
     "title": "Mybills",
     "description": "Snap a bill and split it with your group",
-    "url": "/case-studies/mybills",
+    "url": "https://mybills-one.vercel.app",
     "logo": "/images/mybills-logo.svg",
     "tag": "New"
   },

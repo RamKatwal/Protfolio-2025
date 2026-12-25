@@ -8,6 +8,10 @@
       {
         "label": "Case study",
         "url": "/case-studies/mybills"
+      },
+      {
+        "label": "Live preview",
+        "url": "https://mybills-one.vercel.app"
       }
     ],
     "year": 2026

@@ -6,6 +6,7 @@ role: Product Designer, also built the app
 year: 2026
 tools: SvelteKit, Convex, Gemini, Cloudflare Workers, Tailwind, Claude Code
 cover: /case-studies/mybills/cover.jpg
+preview: https://mybills-one.vercel.app
 accent: "#1f7a4d"
 ---
 
@@ -16,7 +17,7 @@ accent: "#1f7a4d"
 | **Problem** | Splitting a restaurant or grocery bill means someone types every line into an app, or a group guesses |
 | **What I made** | A working app: create a group, share a link, photograph a bill, see each person's share |
 | **Main idea** | One photo is the whole input. The app only records a bill when its numbers add up |
-| **Status** | Working app with a live backend and tests. Not yet tried with real groups. December 2026 |
+| **Status** | Live at [mybills-one.vercel.app](https://mybills-one.vercel.app). Not yet tried with real groups. December 2026 |
 
 ## The problem
 
