@@ -1,18 +1,14 @@
 import Image from "next/image";
 import { isTodo } from "@/lib/todo";
-import { PresentLink } from "@/components/pitch/PresentLink";
 
 export type ProjectItem = {
   title: string;
   description: string;
   url: string | null;
-  /** Empty: ProjectList shows the title's first letter instead. */
   logo: string;
   platform?: string | null;
   year?: number | null;
   tag?: string;
-  /** Opens the link as a fullscreen presentation (pitch decks). */
-  present?: boolean;
 };
 
 /** Side projects: one full-width card each, so the line under the name fits on one line; logo on a tile, the whole card is the link. */
@@ -26,11 +22,7 @@ export function ProjectList({ items }: { items: ProjectItem[] }) {
         const inner = (
           <>
             <span className="grid size-9 flex-none place-items-center rounded-lg bg-background shadow-surface dark:bg-zinc-100 transition-[rotate,scale] duration-300 ease-[var(--ease-out)] group-hover:-rotate-6 group-hover:scale-105">
-              {p.logo ? (
-                <Image src={p.logo} alt="" width={40} height={40} sizes="20px" className="size-5 object-contain" />
-              ) : (
-                <span aria-hidden className="text-foreground dark:text-zinc-800">{p.title.charAt(0)}</span>
-              )}
+              <Image src={p.logo} alt="" width={40} height={40} sizes="20px" className="size-5 object-contain" />
             </span>
             <span className="min-w-0 flex-1">
               <span className="flex items-center gap-2 text-foreground">
@@ -55,12 +47,7 @@ export function ProjectList({ items }: { items: ProjectItem[] }) {
           "press-soft group flex items-center gap-3 rounded-xl p-3 shadow-surface transition-[box-shadow] duration-200 hover:[box-shadow:var(--shadow-border-hover)] after:hidden";
         return (
           <li key={p.title} data-reveal style={{ "--i": i } as React.CSSProperties}>
-            {p.url && p.present ? (
-              <PresentLink href={p.url} className={card}>
-                {inner}
-                <span className="sr-only"> (opens a fullscreen presentation)</span>
-              </PresentLink>
-            ) : p.url ? (
+            {p.url ? (
               <a href={p.url} className={card} {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
                 {inner}
                 {!internal && <span className="sr-only"> (opens in new tab)</span>}

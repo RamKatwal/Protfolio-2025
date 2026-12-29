@@ -15,7 +15,6 @@ import site from "@/data/site.json";
 import { getNow } from "@/lib/now";
 import { formatDate } from "@/lib/format";
 import { done } from "@/lib/todo";
-import { listPitches } from "@/lib/pitches";
 import { getCaseStudy, imageSize, publicFileExists, splitSections } from "@/lib/case-studies";
 
 const social = (label: string) => site.socials.find((s) => s.label === label)!.href;
@@ -48,14 +47,6 @@ export default function Home() {
   const now = getNow();
   const nowItems = done(now.items);
   const rows = caseRows();
-  const pitches: ProjectItem[] = listPitches().map((p) => ({
-    title: p.title,
-    description: p.description,
-    url: `/pitches/${p.slug}`,
-    logo: p.logo ?? "",
-    tag: p.draft ? "Draft" : undefined,
-    present: true,
-  }));
 
   return (
     <Reveal>
@@ -95,17 +86,11 @@ export default function Home() {
         <ProjectList items={personalProjects as ProjectItem[]} />
       </Section>
 
-      {pitches.length > 0 && (
-        <Section title="Pitches" id="pitches" index={6} count={pitches.length}>
-          <ProjectList items={pitches} />
-        </Section>
-      )}
-
       {nowItems.length > 0 && (
         <Section
           title="Now"
           id="now"
-          index={pitches.length > 0 ? 7 : 6}
+          index={6}
           aside={
             <p className="text-muted-foreground">
               Updated{" "}
