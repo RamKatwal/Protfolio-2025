@@ -374,7 +374,7 @@ function List({ items, ordered }: { items: string[]; ordered: boolean }) {
 
 /* ───────────────────────── Inline ───────────────────────── */
 
-function inline(text: string): ReactNode[] {
+export function inline(text: string): ReactNode[] {
   const re = /(\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[(.+?)\]\((.+?)\))/g;
   const out: ReactNode[] = [];
   let last = 0;
